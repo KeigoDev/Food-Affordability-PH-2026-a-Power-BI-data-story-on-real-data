@@ -13,18 +13,18 @@ assert all(len(v.splitlines()) > 1 for k, v in csv.items() if k != "fx_daily"), 
 
 TOKENS = """
 :root { color-scheme: light dark;
-  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif; --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
   --ui-font-size-caption: 12px; --ui-font-size-body: 15px; --ui-font-size-heading: 18px; --ui-font-size-title: 30px; --ui-font-weight-medium: 550;
   --ui-gap-xs: 4px; --ui-gap-sm: 8px; --ui-gap-md: 14px; --ui-gap-lg: 22px; --ui-gap-xl: 36px;
   --ui-pad-xs: 4px; --ui-pad-sm: 8px; --ui-pad-lg: 18px; --ui-radius: 10px; --ui-dur-slow: .3s;
-  --color-fg: #1f1f1e; --color-fg-muted: #6b6a66; --color-bg: #faf9f5; --color-panel: #ffffff; --color-border-line: #e6e3da;
+  --color-fg: #14171f; --color-fg-muted: #555c6b; --color-bg: #eef1f6; --color-panel: #fafbfd; --color-border-line: #d5dae4;
   --color-ok: #2f7d32; --color-warn: #a15c07; --color-bad: #b3261e;
-  --ui-chart-grid: #efece4; --ui-chart-axis: #cfcbc0; --ui-chart-reference: #8a877e; --ui-chart-muted: #b9b5aa; --ui-chart-status-critical: #c0392b;
-  --ui-surface-popover: #ffffff; --ui-border: #e6e3da; --ui-shadow-popover: 0 4px 14px rgba(0,0,0,.12); --ui-text-secondary: #6b6a66; }
+  --ui-chart-grid: #e4e8f0; --ui-chart-axis: #b9c0ce; --ui-chart-reference: #737c8e; --ui-chart-muted: #a6aebd; --ui-chart-status-critical: #c0392b;
+  --ui-surface-popover: #ffffff; --ui-border: #d5dae4; --ui-shadow-popover: 0 1px 2px rgba(20,23,31,.08), 0 4px 12px rgba(20,23,31,.1), 0 16px 32px rgba(20,23,31,.1); --ui-text-secondary: #555c6b; }
 @media (prefers-color-scheme: dark) { :root {
-  --color-fg: #ecebe6; --color-fg-muted: #a3a19a; --color-bg: #1c1c1b; --color-panel: #262624; --color-border-line: #3a3936;
-  --color-ok: #6fbf73; --color-bad: #f0857c; --ui-chart-grid: #33322f; --ui-chart-axis: #55534e; --ui-chart-reference: #8a877e;
-  --ui-chart-muted: #6d6a62; --ui-chart-status-critical: #e5695e; --ui-surface-popover: #2e2e2b; --ui-border: #44433f; --ui-text-secondary: #a3a19a; } }
+  --color-fg: #f1f3f8; --color-fg-muted: #a9b1c0; --color-bg: #14171f; --color-panel: #1f232d; --color-border-line: #3d4452;
+  --color-ok: #7fb58a; --color-bad: #d98f89; --ui-chart-grid: #2f3542; --ui-chart-axis: #4c5566; --ui-chart-reference: #8a93a5;
+  --ui-chart-muted: #6a7386; --ui-chart-status-critical: #e5695e; --ui-surface-popover: #262b36; --ui-border: #3d4452; --ui-text-secondary: #a9b1c0; } }
 body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 #dash-root { padding: 24px 16px; }
 .dash-skeleton { color: transparent !important; background: var(--ui-chart-grid); border-radius: 6px; }
@@ -35,7 +35,9 @@ DATA_LAYER = """
 const RAW = %s;
 const calcs = {}, listeners = [], cache = {};
 window.dash = {
-  colors: ['#C2410C', '#2563EB', '#15803D', '#7C3AED', '#A16207', '#0E7490', '#BE185D', '#4D7C0F'],
+  colors: matchMedia('(prefers-color-scheme: dark)').matches
+    ? ['#e58da5', '#8aa0d8', '#7fb58a', '#9aa6b8', '#c9ab78', '#7bb4c6', '#a9b1c0', '#a9b27a']
+    : ['#cb1861', '#2563EB', '#15803D', '#475569', '#A16207', '#0E7490', '#6B7280', '#4D7C0F'],
   calc(id, o) { calcs[id] = o; },
   loader() {},
   data(id) {
@@ -91,11 +93,12 @@ kb = lambda b: f"{max(1, round(len(b) / 1024))} KB"
 DOWNLOAD_CSS = """
 .dl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 var(--ui-gap-md); font-family: var(--font-sans); }
 .dl-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: var(--color-fg); background: var(--color-panel);
-  border: 1px solid var(--color-border-line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
-.dl-btn:hover { border-color: var(--color-fg-muted); }
-.dl-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
-.dl-primary { background: #C2410C; border-color: #C2410C; color: #fff; }
-.dl-primary:hover { background: #9A3412; border-color: #9A3412; }
+  border: 1px solid transparent; border-radius: 8px; padding: 8px 20px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .dl-btn:hover { border-color: var(--color-fg-muted); } }
+.dl-btn:focus-visible { outline: 2px solid #cb1861; outline-offset: 2px; }
+.dl-primary { background: #cb1861; border-color: #cb1861; color: #fff0f5; }
+@media (hover: hover) and (pointer: fine) { .dl-primary:hover { background: #a3124d; border-color: #a3124d; } }
+@media (prefers-color-scheme: dark) { .dl-primary { background: #a34467; border-color: #a34467; } }
 .dl-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dl-size { opacity: .75; font-size: 12px; }
 .dl-note { font-size: 12px; color: var(--color-fg-muted); }

@@ -1,21 +1,18 @@
 <style>
 .fa { font-family: var(--font-sans); color: var(--color-fg); max-width: 80rem; margin-inline: auto; }
-.fa h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--ui-font-size-title); margin: 0; }
+.fa h1 { font-weight: 600; font-size: var(--ui-font-size-title); margin: 0; }
 .fa .brand { display: flex; align-items: center; gap: var(--ui-gap-md); margin-bottom: var(--ui-gap-sm); }
-.fa .logo { width: 44px; height: 44px; flex: none; }
-.fa .kicker { font-size: var(--ui-font-size-caption); color: #C2410C; font-weight: var(--ui-font-weight-medium); letter-spacing: .04em; }
 .fa .srcline { font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--ui-gap-md); }
-.fa .srcline .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); margin-right: 6px; }
 /* page tabs, like Power BI report pages */
-.fa .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--color-border-line); overflow-x: auto; margin-bottom: var(--ui-gap-md); }
+.fa .tabs { display: flex; gap: 2px; flex-wrap: wrap; margin-bottom: var(--ui-gap-md); }
 .fa .tabs button { font: inherit; font-size: var(--ui-font-size-body); color: var(--color-fg-muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
-.fa .tabs button[aria-selected=true] { color: var(--color-fg); border-bottom-color: #C2410C; font-weight: var(--ui-font-weight-medium); }
+.fa .tabs button[aria-selected=true] { color: var(--color-fg); border-bottom-color: #cb1861; font-weight: var(--ui-font-weight-medium); }
 /* slicer bar */
-.fa .slicers { display: flex; flex-wrap: wrap; align-items: end; gap: var(--ui-gap-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--ui-radius); padding: var(--ui-pad-sm) var(--ui-pad-lg); margin-bottom: var(--ui-gap-md); }
+.fa .slicers { display: flex; flex-wrap: wrap; align-items: end; gap: var(--ui-gap-md); background: var(--color-panel); border-radius: var(--ui-radius); padding: var(--ui-pad-sm) var(--ui-pad-lg); margin-bottom: var(--ui-gap-md); }
 .fa .slicer { display: flex; flex-direction: column; gap: 4px; font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
 .fa .slicer select { font: inherit; font-size: var(--ui-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 6px; padding: 4px 8px; }
 .fa .chips { display: flex; flex-wrap: wrap; gap: var(--ui-gap-xs); }
-.fa .chips button, .fa .reset { font: inherit; font-size: var(--ui-font-size-caption); color: var(--color-fg); background: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.fa .chips button, .fa .reset { font: inherit; font-size: var(--ui-font-size-caption); color: var(--color-fg); background: var(--color-bg); border: 1px solid transparent; border-radius: 999px; padding: 4px 12px; min-height: 28px; cursor: pointer; }
 .fa .chips button[aria-pressed=true] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
 .fa .reset { margin-left: auto; }
 .fa .page[hidden], .fa .slicers[hidden] { display: none; }
@@ -23,12 +20,9 @@
 .fa .story { color: var(--color-fg-muted); max-width: 56rem; margin: 0 0 var(--ui-gap-md); line-height: 1.5; }
 .fa .story b { font-weight: 600; color: var(--color-fg); }
 .fa .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--ui-gap-md); margin-bottom: var(--ui-gap-md); }
-.fa .tile, .fa .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
-.fa .tile { border-top: 3px solid var(--color-border-line); }
-.fa .tile.t-rice { border-top-color: #C2410C; } .fa .tile.t-bad { border-top-color: var(--color-bad); }
-.fa .tile.t-fx { border-top-color: #2563EB; } .fa .tile.t-muted { border-top-color: var(--ui-chart-muted); } .fa .tile.t-ok { border-top-color: var(--color-ok); }
+.fa .tile, .fa .card { background: var(--color-panel); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
 .fa .tile .lbl { font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
-.fa .tile .num { font-family: var(--font-serif); font-weight: 400; font-size: var(--ui-font-size-title); font-variant-numeric: tabular-nums; margin: var(--ui-gap-xs) 0; }
+.fa .tile .num { font-weight: 600; font-size: var(--ui-font-size-title); font-variant-numeric: tabular-nums; margin: var(--ui-gap-xs) 0; }
 .fa .tile .sub { font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
 .fa .bad { color: var(--color-bad); }
 .fa .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--ui-gap-md); margin-bottom: var(--ui-gap-md); }
@@ -41,7 +35,8 @@
 .fa .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
 .fa .fail { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 240px; color: var(--color-fg-muted); font-size: var(--ui-font-size-caption); }
 .fa .fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
-.fa .empty { display: flex; align-items: center; justify-content: center; min-height: 240px; color: var(--color-fg-muted); font-size: var(--ui-font-size-caption); }
+.fa .empty .reset { margin: 0; }
+.fa .empty { display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; min-height: 240px; color: var(--color-fg-muted); font-size: var(--ui-font-size-caption); }
 .fa .events { list-style: none; margin: var(--ui-gap-sm) 0 0; padding: 0; font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
 .fa .events li { margin: 2px 0; }
 .fa .events .n { display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 50%; background: var(--ui-chart-grid); color: var(--color-fg); margin-right: 6px; font-size: 10px; }
@@ -55,43 +50,43 @@
 .fa td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
 .fa td.n, .fa th.n { text-align: right; }
 .fa #region-table tbody tr { cursor: pointer; }
-.fa #region-table tbody tr:hover td, .fa #region-table tbody tr.sel td { background: var(--ui-chart-grid); }
+.fa #region-table tbody tr.sel td { background: var(--ui-chart-grid); }
+@media (hover:hover) and (pointer:fine){.fa #region-table tbody tr:hover td { background: var(--ui-chart-grid); }}
 .fa #region-table tbody tr.sel td { font-weight: var(--ui-font-weight-medium); }
 .fa #region-table tbody.has-sel tr:not(.sel) { opacity: .45; }
-.fa .pill { border-radius: 999px; padding: 1px 8px; border: 1px solid var(--color-border-line); white-space: nowrap; }
-.fa .pill.hot { color: var(--color-bad); border-color: currentColor; }
+.fa .pill { white-space: nowrap; }
+.fa .pill.hot { color: var(--color-bad); }
 .fa .hbar, .fa .vbar { cursor: pointer; }
 .fa .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--ui-gap-sm); }
-.fa .stage { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
-.fa .stage .no { font-family: var(--font-serif); font-size: var(--ui-font-size-title); color: #C2410C; line-height: 1; }
+.fa .stage { background: var(--color-panel); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
 .fa .stage h4 { margin: var(--ui-gap-xs) 0 2px; font-size: var(--ui-font-size-body); font-weight: var(--ui-font-weight-medium); }
 .fa .stage .tool { font-size: var(--ui-font-size-caption); color: var(--color-fg); margin-bottom: var(--ui-gap-xs); }
 .fa .stage p { margin: 0; font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
 @media (max-width: 40rem) { .fa .hide-sm { display: none; } .fa .reset { margin-left: 0; } }
 [data-dash-source-state=empty] { color: transparent; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--ui-dur-slow); }
+.fa { -webkit-tap-highlight-color: transparent; }
+.fa button, .fa select, .dl-btn { touch-action: manipulation; }
+.fa .chips button:active, .fa .reset:active, .fa .tabs button:active, .dl-btn:active { opacity: .6; }
+@media (pointer: coarse) {
+  .fa .tabs button, .fa .chips button, .fa .reset, .fa .slicer select, .dl-btn, .fa .hint button { min-height: 44px; }
+  .fa .chips button { min-width: 44px; padding-inline: 14px; }
+  .fa .slicer select { font-size: 16px; }
+  .fa .slicer select { appearance:none; height:44px; padding-right:30px; background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%); background-position:right 17px center,right 12px center; background-size:5px 5px; background-repeat:no-repeat }
+}
 </style>
 
 <div class="fa">
   <div class="brand">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#C2410C"/>
-      <ellipse cx="22" cy="27" rx="3" ry="5.5" fill="#FFF7ED" transform="rotate(-25 22 27)"/>
-      <ellipse cx="32" cy="24" rx="3" ry="5.5" fill="#FFF7ED"/>
-      <ellipse cx="42" cy="27" rx="3" ry="5.5" fill="#FFF7ED" transform="rotate(25 42 27)"/>
-      <path d="M10 33h44c0 11-9.8 19-22 19S10 44 10 33z" fill="#FFF7ED"/>
-      <path d="M17 45l8-5 6 3 10-8M37 35h5v5" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div><div class="kicker">Food Affordability PH · interactive dashboard</div>
-    <h1 id="top">The 2026 rice shock in the Philippines</h1></div>
+    <div><h1 id="top">The 2026 rice shock in the Philippines</h1></div>
   </div>
-  <p class="srcline"><span class="dot"></span>Real data: PSA, ECB, SWS, DOLE wage boards, Department of Agriculture · KPIs show <span data-source="kpi" data-field="latest_label">—</span> · same pages, measures and slicers as the Power BI report</p>
+  <p class="srcline">Real data: PSA, ECB, SWS, DOLE wage boards, Department of Agriculture, KPIs show <span data-source="kpi" data-field="latest_label">—</span>, same pages, measures and slicers as the Power BI report</p>
 
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-page="economy">1 · Bigger picture</button>
-    <button role="tab" data-page="rice">2 · The rice shock</button>
-    <button role="tab" data-page="hunger">3 · Hunger</button>
-    <button role="tab" data-page="regions">4 · Where it hurts most</button>
+    <button role="tab" data-page="economy">Bigger picture</button>
+    <button role="tab" data-page="rice">The rice shock</button>
+    <button role="tab" data-page="hunger">Hunger</button>
+    <button role="tab" data-page="regions">Where it hurts most</button>
     <button role="tab" data-page="process">How it was built</button>
   </div>
 
@@ -109,14 +104,14 @@
       <div class="tile t-muted"><div class="lbl">GDP growth, <span data-source="kpi" data-field="gdp_q">—</span></div><div class="num"><span data-source="kpi" data-field="gdp">—</span>%</div><div class="sub">was <span data-source="kpi" data-field="gdp_ya">—</span>% a year earlier</div></div>
       <div class="tile t-fx"><div class="lbl">Pesos per US dollar</div><div class="num">₱<span data-source="kpi" data-field="usd">—</span></div><div class="sub">monthly average, <span data-source="kpi" data-field="latest_label">—</span><span id="fx-mtd"></span><span id="fx-spot"></span></div></div>
       <div class="tile t-fx"><div class="lbl">Peso vs a year ago</div><div class="num bad"><span data-source="kpi" data-field="peso_weaker_pct">—</span><span id="peso-word">% weaker</span></div><div class="sub">ECB reference rates</div></div>
-      <div class="tile t-bad"><div class="lbl">Headline inflation</div><div class="num bad"><span data-source="kpi" data-field="infl">—</span>%</div><div class="sub">was <span data-source="kpi" data-field="infl_ya">—</span>% · target 2–4%</div></div>
-      <div class="tile t-fx"><div class="lbl">Dollar forecast, <span id="fc-label">—</span></div><div class="num">₱<span id="fc-value" data-source="fx_forecast" data-field="usd_php_forecast">—</span></div><div class="sub">range ₱<span id="fc-low" data-source="fx_forecast" data-field="low">—</span>–<span id="fc-high" data-source="fx_forecast" data-field="high">—</span> · trend from latest rate</div></div>
+      <div class="tile t-bad"><div class="lbl">Headline inflation</div><div class="num bad"><span data-source="kpi" data-field="infl">—</span>%</div><div class="sub">was <span data-source="kpi" data-field="infl_ya">—</span>%, target 2–4%</div></div>
+      <div class="tile t-fx"><div class="lbl">Dollar forecast, <span id="fc-label">—</span></div><div class="num">₱<span id="fc-value" data-source="fx_forecast" data-field="usd_php_forecast">—</span></div><div class="sub">range ₱<span id="fc-low" data-source="fx_forecast" data-field="low">—</span>–<span id="fc-high" data-source="fx_forecast" data-field="high">—</span>, trend from latest rate</div></div>
       <div class="tile t-muted"><div class="lbl">Purchasing power of ₱1</div><div class="num">₱<span data-source="kpi" data-field="power">—</span></div><div class="sub">2018 = ₱1.00</div></div>
     </div>
     <div class="grid3">
-      <div class="card"><h3>GDP growth by quarter</h3><p class="note">Real GDP, % vs same quarter a year earlier · PSA</p><div class="chart" id="gdp-chart" data-source="gdp"></div></div>
-      <div class="card"><h3>Pesos per US dollar</h3><p class="note">Monthly average · higher = stronger dollar · ECB · dashed: current month to date (provisional, ECB daily rates), then 12-month trend projected from the latest daily rate to year end, shaded 95% range</p><div class="chart" id="fx-chart" data-source="nat"></div></div>
-      <div class="card"><h3>Inflation: headline vs food</h3><p class="note">% vs a year earlier · shaded: BSP 2–4% target · PSA<span id="bsp-note"></span></p><div class="chart" id="infl-chart" data-source="nat"></div></div>
+      <div class="card"><h3>GDP growth by quarter</h3><p class="note">Real GDP, % vs same quarter a year earlier, PSA</p><div class="chart" id="gdp-chart" data-source="gdp"></div></div>
+      <div class="card"><h3>Pesos per US dollar</h3><p class="note">Monthly average, higher means a stronger dollar, ECB, dashed: current month to date (provisional, ECB daily rates), then 12-month trend projected from the latest daily rate to year end, shaded 95% range</p><div class="chart" id="fx-chart" data-source="nat"></div></div>
+      <div class="card"><h3>Inflation: headline vs food</h3><p class="note">% vs a year earlier, shaded: BSP 2–4% target, PSA<span id="bsp-note"></span></p><div class="chart" id="infl-chart" data-source="nat"></div></div>
     </div>
   </section>
 
@@ -131,10 +126,10 @@
       <div class="tile t-ok"><div class="lbl">Best point in range</div><div class="num"><span data-source="kpi" data-field="kg_peak">—</span> kg</div><div class="sub">most rice per wage day</div></div>
     </div>
     <div class="grid">
-      <div class="card"><h3>Rice retail price, Philippines</h3><p class="note">Regular-milled, ₱ per kg · numbered lines: policy changes · PSA</p>
+      <div class="card"><h3>Rice retail price, Philippines</h3><p class="note">Regular-milled, ₱ per kg, numbered lines: policy changes, PSA</p>
         <div class="chart" id="rice-chart" data-source="nat"></div>
         <ul class="events" id="events-list" data-source="events"></ul></div>
-      <div class="card"><h3>Kg of rice one NCR minimum-wage day buys</h3><p class="note">NCR daily minimum wage ÷ NCR rice price · DOLE, PSA</p><div class="chart" id="kg-chart" data-source="nat"></div></div>
+      <div class="card"><h3>Kg of rice one NCR minimum-wage day buys</h3><p class="note">NCR daily minimum wage ÷ NCR rice price, DOLE, PSA</p><div class="chart" id="kg-chart" data-source="nat"></div></div>
     </div>
   </section>
 
@@ -146,7 +141,7 @@
       <div class="tile t-muted"><div class="lbl">Lowest in the selected range</div><div class="num"><span data-source="kpi" data-field="hunger_low">—</span>%</div><div class="sub">SWS surveys</div></div>
     </div>
     <p class="hint" id="hunger-hint"></p>
-    <div class="card"><h3>Families experiencing involuntary hunger</h3><p class="note">% of families, per SWS survey · click a bar</p><div class="chart" id="hunger-chart" data-source="hunger"></div></div>
+    <div class="card"><h3>Families experiencing involuntary hunger</h3><p class="note">% of families, per SWS survey, click a bar</p><div class="chart" id="hunger-chart" data-source="hunger"></div></div>
   </section>
 
   <section class="page" id="regions" role="tabpanel" hidden>
@@ -162,8 +157,8 @@
     </div>
     <p class="hint" id="sel-hint"></p>
     <div class="grid">
-      <div class="card"><h3>Rice inflation by region, latest month</h3><p class="note">% vs a year earlier · red: above national · dashed: national · PSA</p><div class="chart" id="region-chart" data-source="regions"></div></div>
-      <div class="card"><h3>Regional detail</h3><p class="note">Latest month · click a header to sort, a row to select</p>
+      <div class="card"><h3>Rice inflation by region, latest month</h3><p class="note">% vs a year earlier, red: above national, dashed: national, PSA</p><div class="chart" id="region-chart" data-source="regions"></div></div>
+      <div class="card"><h3>Regional detail</h3><p class="note">Latest month, click a header to sort, a row to select</p>
         <div class="tablewrap">
         <table id="region-table" data-source="regions" data-row-key="region_key">
           <thead><tr>
@@ -185,12 +180,12 @@
     <h2>Stages of the process</h2>
     <p class="story">This dashboard and the Power BI report come from the same pipeline. Each stage has its own file in the project.</p>
     <div class="stages">
-      <div class="stage"><div class="no">1</div><h4>Extract</h4><div class="tool">Python · pandas</div><p>Pulls PSA OpenSTAT and ECB data through their APIs, adds SWS, wage-order and policy figures with source links, and saves one raw Excel workbook.</p></div>
-      <div class="stage"><div class="no">2</div><h4>Clean</h4><div class="tool">Power Query (M)</div><p>Unpivots month columns, turns PSA's “.” placeholders into nulls, parses dates, sets types, and joins PSA's two region-naming styles.</p></div>
-      <div class="stage"><div class="no">3</div><h4>Model</h4><div class="tool">Star schema</div><p>Fact tables for prices, inflation, FX, GDP and hunger, linked to a Calendar and a Region dimension.</p></div>
-      <div class="stage"><div class="no">4</div><h4>Calculate</h4><div class="tool">DAX</div><p>Measures for latest vs year-ago, peso weakening, months above target, kg of rice per wage, regional gaps.</p></div>
-      <div class="stage"><div class="no">5</div><h4>Visualize</h4><div class="tool">Power BI report</div><p>Story pages with slicers, cross-highlighting and drill-through, mirrored in this web dashboard.</p></div>
-      <div class="stage"><div class="no">6</div><h4>Validate &amp; share</h4><div class="tool">Python checks</div><p>Checks that every DAX column and measure exists, compares cards with expected values, then shares the .pbix.</p></div>
+      <div class="stage"><h4>Extract</h4><div class="tool">Python, pandas</div><p>Pulls PSA OpenSTAT and ECB data through their APIs, adds SWS, wage-order and policy figures with source links, and saves one raw Excel workbook.</p></div>
+      <div class="stage"><h4>Clean</h4><div class="tool">Power Query (M)</div><p>Unpivots month columns, turns PSA's “.” placeholders into nulls, parses dates, sets types, and joins PSA's two region-naming styles.</p></div>
+      <div class="stage"><h4>Model</h4><div class="tool">Star schema</div><p>Fact tables for prices, inflation, FX, GDP and hunger, linked to a Calendar and a Region dimension.</p></div>
+      <div class="stage"><h4>Calculate</h4><div class="tool">DAX</div><p>Measures for latest vs year-ago, peso weakening, months above target, kg of rice per wage, regional gaps.</p></div>
+      <div class="stage"><h4>Visualize</h4><div class="tool">Power BI report</div><p>Story pages with slicers, cross-highlighting and drill-through, mirrored in this web dashboard.</p></div>
+      <div class="stage"><h4>Validate &amp; share</h4><div class="tool">Python checks</div><p>Checks that every DAX column and measure exists, compares cards with expected values, then shares the .pbix.</p></div>
     </div>
   </section>
 </div>
@@ -290,7 +285,9 @@ dash.calc('above', {
       const d = document.createElement('div'); d.className = 'fail'; d.textContent = 'Failed to load'; el.appendChild(d);
     }
   };
-  const emptyMsg = (el, text) => { el.innerHTML = ''; el.classList.remove('dash-skeleton'); const d = document.createElement('div'); d.className = 'empty'; d.textContent = text; el.appendChild(d); };
+  const emptyMsg = (el, text) => { el.innerHTML = ''; el.classList.remove('dash-skeleton'); const d = document.createElement('div'); d.className = 'empty'; d.textContent = text; el.appendChild(d);
+    const b = document.createElement('button'); b.className = 'reset'; b.textContent = 'Reset filters';
+    b.onclick = () => document.querySelector('.fa .slicers:not([hidden]) .reset')?.click(); d.appendChild(b); };
   const makeTip = el => { const t = document.createElement('div'); t.className = 'tip'; el.appendChild(t); return t; };
   const showTip = (tip, el, x, y, lines) => {
     tip.replaceChildren();
@@ -578,10 +575,10 @@ dash.calc('above', {
     document.getElementById('fc-high').textContent = fe ? f2(fe.high) : '—';
     const mtd = fcd.status === 'ok' ? fcd.data.find(r => r.provisional) : null, toLatest = n.status === 'ok' && st.to === [...n.data].sort(byMonth).pop().month;
     const fd = dash.data('fx_daily'), spot = fd.status === 'ok' && fd.data.length ? fd.data[fd.data.length - 1] : null;
-    document.getElementById('fx-spot').textContent = spot && toLatest ? ` · latest daily ₱${f2(+spot.usd_php)} (${d3.utcFormat('%-d %b')(parse(spot.date))})` : '';
-    document.getElementById('fx-mtd').textContent = mtd && toLatest ? ` · ${fmtMonth(parse(mtd.month))} to date ₱${f2(mtd.usd_php_forecast)}` : '';
+    document.getElementById('fx-spot').textContent = spot && toLatest ? `, latest daily ₱${f2(+spot.usd_php)} (${d3.utcFormat('%-d %b')(parse(spot.date))})` : '';
+    document.getElementById('fx-mtd').textContent = mtd && toLatest ? `, ${fmtMonth(parse(mtd.month))} to date ₱${f2(mtd.usd_php_forecast)}` : '';
     const bs = dash.data('bsp'), bv = k => bs.status === 'ok' ? (bs.data.find(r => r.item === k) || {}).value : null;
-    document.getElementById('bsp-note').textContent = bv('inflation_forecast_2026_pct') ? ` · BSP forecast: ${f1(+bv('inflation_forecast_2026_pct'))}% for 2026, ${f1(+bv('inflation_forecast_2027_pct'))}% for 2027 · policy rate ${f1(+bv('policy_rate_pct'))}% (${d3.utcFormat('%-d %b %Y')(parse(bs.data[0].date))})` : '';
+    document.getElementById('bsp-note').textContent = bv('inflation_forecast_2026_pct') ? `, BSP forecast: ${f1(+bv('inflation_forecast_2026_pct'))}% for 2026, ${f1(+bv('inflation_forecast_2027_pct'))}% for 2027, policy rate ${f1(+bv('policy_rate_pct'))}% (${d3.utcFormat('%-d %b %Y')(parse(bs.data[0].date))})` : '';
     qbox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
 
     if (st.page === 'economy') {
@@ -595,7 +592,7 @@ dash.calc('above', {
       const fx = document.getElementById('fx-chart'), inf = document.getElementById('infl-chart');
       if (n.status === 'ok') {
         const fcr = dash.data('fx_forecast'), atLatest = rows.length && rows[rows.length - 1].month === [...n.data].sort(byMonth).pop().month;
-        lineChart(fx, rows, [{ key: 'usd_php', name: 'USD/PHP', color: '#2563EB', fmt: v => '₱' + f2(v) }], d3.format('.0f'), null, null, atLatest && fcr.status === 'ok' ? fcr.data : null);
+        lineChart(fx, rows, [{ key: 'usd_php', name: 'USD/PHP', color: dash.colors[1], fmt: v => '₱' + f2(v) }], d3.format('.0f'), null, null, atLatest && fcr.status === 'ok' ? fcr.data : null);
         lineChart(inf, rows, [
           { key: 'food_inflation_pct', name: 'Food', color: dash.colors[0], fmt: v => f1(v) + '%' },
           { key: 'headline_inflation_pct', name: 'All items', color: 'var(--ui-chart-muted)', fmt: v => f1(v) + '%' }

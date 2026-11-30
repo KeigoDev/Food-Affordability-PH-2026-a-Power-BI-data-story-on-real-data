@@ -4,29 +4,30 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
 :root { color-scheme: light dark;
-  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif; --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
   --ui-font-size-caption: 12px; --ui-font-size-body: 15px; --ui-font-size-heading: 18px; --ui-font-size-title: 30px; --ui-font-weight-medium: 550;
   --ui-gap-xs: 4px; --ui-gap-sm: 8px; --ui-gap-md: 14px; --ui-gap-lg: 22px; --ui-gap-xl: 36px;
   --ui-pad-xs: 4px; --ui-pad-sm: 8px; --ui-pad-lg: 18px; --ui-radius: 10px; --ui-dur-slow: .3s;
-  --color-fg: #1f1f1e; --color-fg-muted: #6b6a66; --color-bg: #faf9f5; --color-panel: #ffffff; --color-border-line: #e6e3da;
+  --color-fg: #14171f; --color-fg-muted: #555c6b; --color-bg: #eef1f6; --color-panel: #fafbfd; --color-border-line: #d5dae4;
   --color-ok: #2f7d32; --color-warn: #a15c07; --color-bad: #b3261e;
-  --ui-chart-grid: #efece4; --ui-chart-axis: #cfcbc0; --ui-chart-reference: #8a877e; --ui-chart-muted: #b9b5aa; --ui-chart-status-critical: #c0392b;
-  --ui-surface-popover: #ffffff; --ui-border: #e6e3da; --ui-shadow-popover: 0 4px 14px rgba(0,0,0,.12); --ui-text-secondary: #6b6a66; }
+  --ui-chart-grid: #e4e8f0; --ui-chart-axis: #b9c0ce; --ui-chart-reference: #737c8e; --ui-chart-muted: #a6aebd; --ui-chart-status-critical: #c0392b;
+  --ui-surface-popover: #ffffff; --ui-border: #d5dae4; --ui-shadow-popover: 0 1px 2px rgba(20,23,31,.08), 0 4px 12px rgba(20,23,31,.1), 0 16px 32px rgba(20,23,31,.1); --ui-text-secondary: #555c6b; }
 @media (prefers-color-scheme: dark) { :root {
-  --color-fg: #ecebe6; --color-fg-muted: #a3a19a; --color-bg: #1c1c1b; --color-panel: #262624; --color-border-line: #3a3936;
-  --color-ok: #6fbf73; --color-bad: #f0857c; --ui-chart-grid: #33322f; --ui-chart-axis: #55534e; --ui-chart-reference: #8a877e;
-  --ui-chart-muted: #6d6a62; --ui-chart-status-critical: #e5695e; --ui-surface-popover: #2e2e2b; --ui-border: #44433f; --ui-text-secondary: #a3a19a; } }
+  --color-fg: #f1f3f8; --color-fg-muted: #a9b1c0; --color-bg: #14171f; --color-panel: #1f232d; --color-border-line: #3d4452;
+  --color-ok: #7fb58a; --color-bad: #d98f89; --ui-chart-grid: #2f3542; --ui-chart-axis: #4c5566; --ui-chart-reference: #8a93a5;
+  --ui-chart-muted: #6a7386; --ui-chart-status-critical: #e5695e; --ui-surface-popover: #262b36; --ui-border: #3d4452; --ui-text-secondary: #a9b1c0; } }
 body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 #dash-root { padding: 24px 16px; }
 .dash-skeleton { color: transparent !important; background: var(--ui-chart-grid); border-radius: 6px; }
 
 .dl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 var(--ui-gap-md); font-family: var(--font-sans); }
 .dl-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: var(--color-fg); background: var(--color-panel);
-  border: 1px solid var(--color-border-line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
-.dl-btn:hover { border-color: var(--color-fg-muted); }
-.dl-btn:focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
-.dl-primary { background: #C2410C; border-color: #C2410C; color: #fff; }
-.dl-primary:hover { background: #9A3412; border-color: #9A3412; }
+  border: 1px solid transparent; border-radius: 8px; padding: 8px 20px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .dl-btn:hover { border-color: var(--color-fg-muted); } }
+.dl-btn:focus-visible { outline: 2px solid #cb1861; outline-offset: 2px; }
+.dl-primary { background: #cb1861; border-color: #cb1861; color: #fff0f5; }
+@media (hover: hover) and (pointer: fine) { .dl-primary:hover { background: #a3124d; border-color: #a3124d; } }
+@media (prefers-color-scheme: dark) { .dl-primary { background: #a34467; border-color: #a34467; } }
 .dl-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dl-size { opacity: .75; font-size: 12px; }
 .dl-note { font-size: 12px; color: var(--color-fg-muted); }
@@ -35,7 +36,9 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 const RAW = {"nat": "month,rice_price_php_kg,ncr_rice_price_php_kg,headline_inflation_pct,food_inflation_pct,rice_inflation_pct,peso_power,usd_php,ncr_min_wage_php,kg_rice_per_ncr_wage\n2024-01-01,49.65,44.01,2.8,3.3,22.6,0.8,56.02,610,13.9\n2024-02-01,50.44,44.11,3.4,4.8,23.7,0.8,56.03,610,13.8\n2024-03-01,51.11,44.63,3.7,5.7,24.4,0.8,55.86,610,13.7\n2024-04-01,51.25,45.23,3.8,6.3,23.9,0.8,57.02,610,13.5\n2024-05-01,51.03,46.13,3.9,6.1,23.0,0.8,57.83,610,13.2\n2024-06-01,51.07,46.18,3.7,6.5,22.5,0.8,58.72,610,13.2\n2024-07-01,50.9,45.88,4.4,6.7,20.9,0.79,58.48,610,13.3\n2024-08-01,50.66,45.75,3.3,4.2,14.7,0.79,56.95,645,14.1\n2024-09-01,50.47,45.94,1.9,1.4,5.7,0.79,56.06,645,14.0\n2024-10-01,50.22,45.53,2.3,3.0,9.6,0.79,57.46,645,14.2\n2024-11-01,49.24,45.05,2.5,3.5,5.1,0.79,58.71,645,14.3\n2024-12-01,48.81,44.94,2.9,3.5,0.8,0.78,58.41,645,14.4\n2025-01-01,48.25,44.52,2.9,4.0,-2.3,0.78,58.41,645,14.5\n2025-02-01,47.23,43.81,2.1,2.6,-4.9,0.78,58.05,645,14.7\n2025-03-01,46.09,42.61,1.8,2.3,-7.7,0.78,57.38,645,15.1\n2025-04-01,44.45,41.73,1.4,0.7,-10.9,0.79,56.84,645,15.5\n2025-05-01,43.19,41.17,1.3,0.7,-12.8,0.79,55.63,645,15.7\n2025-06-01,42.35,40.94,1.4,0.1,-14.3,0.79,56.36,645,15.8\n2025-07-01,41.31,40.37,0.9,-0.5,-15.9,0.78,56.88,645,16.0\n2025-08-01,40.43,39.77,1.5,0.6,-17.0,0.78,57.13,695,17.5\n2025-09-01,40.23,39.63,1.7,0.8,-16.9,0.78,57.29,695,17.5\n2025-10-01,40.09,39.39,1.7,0.2,-17.0,0.78,58.37,695,17.6\n2025-11-01,40.29,39.7,1.5,-0.3,-15.4,0.78,58.88,695,17.5\n2025-12-01,41.49,40.38,1.8,1.2,-12.3,0.77,58.88,695,17.2\n2026-01-01,43.29,41.84,2.0,0.7,-8.5,0.76,59.19,695,16.6\n2026-02-01,45.27,43.71,2.4,1.6,-3.4,0.76,58.18,695,15.9\n2026-03-01,47.71,45.77,4.1,2.7,3.5,0.75,59.59,695,15.2\n2026-04-01,51.51,46.85,7.2,6.1,13.7,0.73,60.32,695,14.8\n2026-05-01,51.29,46.46,6.8,5.8,15.6,0.74,61.38,695,15.0\n2026-06-01,50.0,46.16,6.4,5.3,15.0,0.74,61.18,695,15.1\n2026-07-01,49.55,46.02,6.2,5.3,17.1,0.74,61.6,695,15.1\n2026-08-01,49.82,46.18,6.1,4.6,19.4,0.73,61.45,695,15.0\n2026-09-01,50.1,46.58,7.2,6.8,20.3,0.73,62.62,695,14.9\n", "regions": "region_key,region,island_group,rice_price_php_kg,rice_price_year_ago,rice_price_change_pct,rice_inflation_pct,food_inflation_pct,headline_inflation_pct\nNCR,NCR,Luzon,46.58,39.63,17.5,13.4,4.9,5.4\nCAR,CAR,Luzon,49.73,40.7,22.2,18.2,7.3,8.2\nR01,Ilocos,Luzon,46.18,36.76,25.6,21.1,6.9,6.4\nR02,Cagayan Valley,Luzon,44.56,32.52,37.0,28.6,5.9,7.2\nR03,Central Luzon,Luzon,48.91,38.3,27.7,24.6,6.9,7.6\nR4A,CALABARZON,Luzon,48.79,39.94,22.2,15.4,5.4,7.2\nR4B,MIMAROPA,Luzon,48.59,42.12,15.4,16.4,4.8,5.9\nR05,Bicol,Luzon,50.96,38.2,33.4,29.3,7.2,8.6\nR06,Western Visayas,Visayas,50.81,39.96,27.2,30.0,8.6,9.2\nNIR,Negros Island,Visayas,53.85,43.77,23.0,10.7,6.3,6.9\nR07,Central Visayas,Visayas,51.61,42.92,20.2,14.1,9.3,8.3\nR08,Eastern Visayas,Visayas,51.05,41.73,22.3,21.1,7.4,8.2\nR09,Zamboanga Peninsula,Mindanao,50.53,42.34,19.3,22.5,8.4,7.7\nR10,Northern Mindanao,Mindanao,50.49,42.35,19.2,21.2,6.3,6.6\nR11,Davao,Mindanao,53.05,40.81,30.0,24.3,10.5,8.7\nR12,SOCCSKSARGEN,Mindanao,48.5,38.57,25.7,24.9,8.5,7.9\nR13,Caraga,Mindanao,51.87,40.43,28.3,25.0,10.3,9.0\nBARMM,BARMM,Mindanao,51.6,40.91,26.1,25.7,11.3,9.7\n", "gdp": "quarter,quarter_start,gdp_growth_pct\n2023 Q1,2023-01-01,6.4\n2023 Q2,2023-04-01,4.3\n2023 Q3,2023-07-01,6.0\n2023 Q4,2023-10-01,5.5\n2024 Q1,2024-01-01,5.9\n2024 Q2,2024-04-01,6.5\n2024 Q3,2024-07-01,5.3\n2024 Q4,2024-10-01,5.3\n2025 Q1,2025-01-01,5.4\n2025 Q2,2025-04-01,5.4\n2025 Q3,2025-07-01,4.0\n2025 Q4,2025-10-01,3.0\n2026 Q1,2026-01-01,2.8\n2026 Q2,2026-04-01,2.3\n", "hunger": "survey,month,hunger_pct\nMar 2025,2025-03-01,27.2\nJun 2025,2025-06-01,16.1\nSep 2025,2025-09-01,22.0\nNov 2025,2025-11-01,20.1\nMar 2026,2026-03-01,23.2\nJun 2026,2026-06-01,20.3\nSep 2026,2026-09-01,22.6\n", "events": "date,event,source\n2024-07-05,Rice import tariff cut from 35% to 15% (EO 62),https://portcalls.com/marcos-issues-eo-62-modifying-import-tariffs-including-on-rice\n2025-09-01,Imports of regular and well-milled rice suspended (EO 93),https://portcalls.com/ph-rice-import-ban-extended-to-end-2025/\n2026-01-01,Price-indexed rice tariff (15-35%) starts; imports resume (EO 105),https://www.fas.usda.gov/data/gain/2026/02/philippines-philippines-implements-quarterly-rice-import-tariff-adjustment-based-international\n", "fx": "month,usd_php,provisional\n2024-01-01,56.02,0\n2024-02-01,56.03,0\n2024-03-01,55.86,0\n2024-04-01,57.02,0\n2024-05-01,57.83,0\n2024-06-01,58.72,0\n2024-07-01,58.48,0\n2024-08-01,56.95,0\n2024-09-01,56.06,0\n2024-10-01,57.46,0\n2024-11-01,58.71,0\n2024-12-01,58.41,0\n2025-01-01,58.41,0\n2025-02-01,58.05,0\n2025-03-01,57.38,0\n2025-04-01,56.84,0\n2025-05-01,55.63,0\n2025-06-01,56.36,0\n2025-07-01,56.88,0\n2025-08-01,57.13,0\n2025-09-01,57.29,0\n2025-10-01,58.37,0\n2025-11-01,58.88,0\n2025-12-01,58.88,0\n2026-01-01,59.19,0\n2026-02-01,58.18,0\n2026-03-01,59.59,0\n2026-04-01,60.32,0\n2026-05-01,61.38,0\n2026-06-01,61.18,0\n2026-07-01,61.6,0\n2026-08-01,61.45,0\n2026-09-01,62.62,0\n2026-10-01,63.02,1\n", "fx_daily": "date,usd_php\n2026-10-01,62.8\n2026-10-02,62.6\n2026-10-05,62.67\n2026-10-06,62.74\n2026-10-07,62.81\n2026-10-08,63.0\n2026-10-09,62.82\n2026-10-12,62.76\n2026-10-13,62.77\n2026-10-14,62.88\n2026-10-15,63.07\n2026-10-16,62.97\n2026-10-19,63.0\n2026-10-20,63.13\n2026-10-21,63.31\n2026-10-22,63.51\n2026-10-23,63.64\n2026-10-26,63.94\n", "bsp": "date,item,value\n2026-10-22,policy_rate_pct,5.5\n2026-10-22,inflation_forecast_2026_pct,6.1\n2026-10-22,inflation_forecast_2027_pct,6.0\n"};
 const calcs = {}, listeners = [], cache = {};
 window.dash = {
-  colors: ['#C2410C', '#2563EB', '#15803D', '#7C3AED', '#A16207', '#0E7490', '#BE185D', '#4D7C0F'],
+  colors: matchMedia('(prefers-color-scheme: dark)').matches
+    ? ['#e58da5', '#8aa0d8', '#7fb58a', '#9aa6b8', '#c9ab78', '#7bb4c6', '#a9b1c0', '#a9b27a']
+    : ['#cb1861', '#2563EB', '#15803D', '#475569', '#A16207', '#0E7490', '#6B7280', '#4D7C0F'],
   calc(id, o) { calcs[id] = o; },
   loader() {},
   data(id) {
@@ -58,22 +61,19 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
 </head><body><div id="dash-root">
 <style>
 .fa { font-family: var(--font-sans); color: var(--color-fg); max-width: 80rem; margin-inline: auto; }
-.fa h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--ui-font-size-title); margin: 0; }
+.fa h1 { font-weight: 600; font-size: var(--ui-font-size-title); margin: 0; }
 .fa .brand { display: flex; align-items: center; gap: var(--ui-gap-md); margin-bottom: var(--ui-gap-sm); }
-.fa .logo { width: 44px; height: 44px; flex: none; }
-.fa .kicker { font-size: var(--ui-font-size-caption); color: #C2410C; font-weight: var(--ui-font-weight-medium); letter-spacing: .04em; }
 .fa .srcline { font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--ui-gap-md); }
-.fa .srcline .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); margin-right: 6px; }
 /* page tabs, like Power BI report pages */
-.fa .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--color-border-line); overflow-x: auto; margin-bottom: var(--ui-gap-md); }
+.fa .tabs { display: flex; gap: 2px; flex-wrap: wrap; margin-bottom: var(--ui-gap-md); }
 .fa .tabs button { font: inherit; font-size: var(--ui-font-size-body); color: var(--color-fg-muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
-.fa .tabs button[aria-selected=true] { color: var(--color-fg); border-bottom-color: #C2410C; font-weight: var(--ui-font-weight-medium); }
+.fa .tabs button[aria-selected=true] { color: var(--color-fg); border-bottom-color: #cb1861; font-weight: var(--ui-font-weight-medium); }
 /* slicer bar */
-.fa .slicers { display: flex; flex-wrap: wrap; align-items: end; gap: var(--ui-gap-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--ui-radius); padding: var(--ui-pad-sm) var(--ui-pad-lg); margin-bottom: var(--ui-gap-md); }
+.fa .slicers { display: flex; flex-wrap: wrap; align-items: end; gap: var(--ui-gap-md); background: var(--color-panel); border-radius: var(--ui-radius); padding: var(--ui-pad-sm) var(--ui-pad-lg); margin-bottom: var(--ui-gap-md); }
 .fa .slicer { display: flex; flex-direction: column; gap: 4px; font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
 .fa .slicer select { font: inherit; font-size: var(--ui-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 6px; padding: 4px 8px; }
 .fa .chips { display: flex; flex-wrap: wrap; gap: var(--ui-gap-xs); }
-.fa .chips button, .fa .reset { font: inherit; font-size: var(--ui-font-size-caption); color: var(--color-fg); background: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.fa .chips button, .fa .reset { font: inherit; font-size: var(--ui-font-size-caption); color: var(--color-fg); background: var(--color-bg); border: 1px solid transparent; border-radius: 999px; padding: 4px 12px; min-height: 28px; cursor: pointer; }
 .fa .chips button[aria-pressed=true] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
 .fa .reset { margin-left: auto; }
 .fa .page[hidden], .fa .slicers[hidden] { display: none; }
@@ -81,12 +81,9 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
 .fa .story { color: var(--color-fg-muted); max-width: 56rem; margin: 0 0 var(--ui-gap-md); line-height: 1.5; }
 .fa .story b { font-weight: 600; color: var(--color-fg); }
 .fa .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--ui-gap-md); margin-bottom: var(--ui-gap-md); }
-.fa .tile, .fa .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
-.fa .tile { border-top: 3px solid var(--color-border-line); }
-.fa .tile.t-rice { border-top-color: #C2410C; } .fa .tile.t-bad { border-top-color: var(--color-bad); }
-.fa .tile.t-fx { border-top-color: #2563EB; } .fa .tile.t-muted { border-top-color: var(--ui-chart-muted); } .fa .tile.t-ok { border-top-color: var(--color-ok); }
+.fa .tile, .fa .card { background: var(--color-panel); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
 .fa .tile .lbl { font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
-.fa .tile .num { font-family: var(--font-serif); font-weight: 400; font-size: var(--ui-font-size-title); font-variant-numeric: tabular-nums; margin: var(--ui-gap-xs) 0; }
+.fa .tile .num { font-weight: 600; font-size: var(--ui-font-size-title); font-variant-numeric: tabular-nums; margin: var(--ui-gap-xs) 0; }
 .fa .tile .sub { font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
 .fa .bad { color: var(--color-bad); }
 .fa .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--ui-gap-md); margin-bottom: var(--ui-gap-md); }
@@ -99,7 +96,8 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
 .fa .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
 .fa .fail { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 240px; color: var(--color-fg-muted); font-size: var(--ui-font-size-caption); }
 .fa .fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
-.fa .empty { display: flex; align-items: center; justify-content: center; min-height: 240px; color: var(--color-fg-muted); font-size: var(--ui-font-size-caption); }
+.fa .empty .reset { margin: 0; }
+.fa .empty { display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; min-height: 240px; color: var(--color-fg-muted); font-size: var(--ui-font-size-caption); }
 .fa .events { list-style: none; margin: var(--ui-gap-sm) 0 0; padding: 0; font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); }
 .fa .events li { margin: 2px 0; }
 .fa .events .n { display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 50%; background: var(--ui-chart-grid); color: var(--color-fg); margin-right: 6px; font-size: 10px; }
@@ -113,37 +111,37 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
 .fa td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
 .fa td.n, .fa th.n { text-align: right; }
 .fa #region-table tbody tr { cursor: pointer; }
-.fa #region-table tbody tr:hover td, .fa #region-table tbody tr.sel td { background: var(--ui-chart-grid); }
+.fa #region-table tbody tr.sel td { background: var(--ui-chart-grid); }
+@media (hover:hover) and (pointer:fine){.fa #region-table tbody tr:hover td { background: var(--ui-chart-grid); }}
 .fa #region-table tbody tr.sel td { font-weight: var(--ui-font-weight-medium); }
 .fa #region-table tbody.has-sel tr:not(.sel) { opacity: .45; }
-.fa .pill { border-radius: 999px; padding: 1px 8px; border: 1px solid var(--color-border-line); white-space: nowrap; }
-.fa .pill.hot { color: var(--color-bad); border-color: currentColor; }
+.fa .pill { white-space: nowrap; }
+.fa .pill.hot { color: var(--color-bad); }
 .fa .hbar, .fa .vbar { cursor: pointer; }
 .fa .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--ui-gap-sm); }
-.fa .stage { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
-.fa .stage .no { font-family: var(--font-serif); font-size: var(--ui-font-size-title); color: #C2410C; line-height: 1; }
+.fa .stage { background: var(--color-panel); border-radius: var(--ui-radius); padding: var(--ui-pad-lg); }
 .fa .stage h4 { margin: var(--ui-gap-xs) 0 2px; font-size: var(--ui-font-size-body); font-weight: var(--ui-font-weight-medium); }
 .fa .stage .tool { font-size: var(--ui-font-size-caption); color: var(--color-fg); margin-bottom: var(--ui-gap-xs); }
 .fa .stage p { margin: 0; font-size: var(--ui-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
 @media (max-width: 40rem) { .fa .hide-sm { display: none; } .fa .reset { margin-left: 0; } }
 [data-dash-source-state=empty] { color: transparent; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--ui-dur-slow); }
+.fa { -webkit-tap-highlight-color: transparent; }
+.fa button, .fa select, .dl-btn { touch-action: manipulation; }
+.fa .chips button:active, .fa .reset:active, .fa .tabs button:active, .dl-btn:active { opacity: .6; }
+@media (pointer: coarse) {
+  .fa .tabs button, .fa .chips button, .fa .reset, .fa .slicer select, .dl-btn, .fa .hint button { min-height: 44px; }
+  .fa .chips button { min-width: 44px; padding-inline: 14px; }
+  .fa .slicer select { font-size: 16px; }
+  .fa .slicer select { appearance:none; height:44px; padding-right:30px; background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%); background-position:right 17px center,right 12px center; background-size:5px 5px; background-repeat:no-repeat }
+}
 </style>
 
 <div class="fa">
   <div class="brand">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#C2410C"/>
-      <ellipse cx="22" cy="27" rx="3" ry="5.5" fill="#FFF7ED" transform="rotate(-25 22 27)"/>
-      <ellipse cx="32" cy="24" rx="3" ry="5.5" fill="#FFF7ED"/>
-      <ellipse cx="42" cy="27" rx="3" ry="5.5" fill="#FFF7ED" transform="rotate(25 42 27)"/>
-      <path d="M10 33h44c0 11-9.8 19-22 19S10 44 10 33z" fill="#FFF7ED"/>
-      <path d="M17 45l8-5 6 3 10-8M37 35h5v5" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div><div class="kicker">Food Affordability PH · interactive dashboard</div>
-    <h1 id="top">The 2026 rice shock in the Philippines</h1></div>
+    <div><h1 id="top">The 2026 rice shock in the Philippines</h1></div>
   </div>
-  <p class="srcline"><span class="dot"></span>Real data: PSA, ECB, SWS, DOLE wage boards, Department of Agriculture · KPIs show <span data-source="kpi" data-field="latest_label">—</span> · same pages, measures and slicers as the Power BI report</p>
+  <p class="srcline">Real data: PSA, ECB, SWS, DOLE wage boards, Department of Agriculture, KPIs show <span data-source="kpi" data-field="latest_label">—</span>, same pages, measures and slicers as the Power BI report</p>
 <div class="dl-bar" role="group" aria-label="Downloads">
   <button class="dl-btn dl-primary" data-file="pbip">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
@@ -155,10 +153,10 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
 </div>
 
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-page="economy">1 · Bigger picture</button>
-    <button role="tab" data-page="rice">2 · The rice shock</button>
-    <button role="tab" data-page="hunger">3 · Hunger</button>
-    <button role="tab" data-page="regions">4 · Where it hurts most</button>
+    <button role="tab" data-page="economy">Bigger picture</button>
+    <button role="tab" data-page="rice">The rice shock</button>
+    <button role="tab" data-page="hunger">Hunger</button>
+    <button role="tab" data-page="regions">Where it hurts most</button>
     <button role="tab" data-page="process">How it was built</button>
   </div>
 
@@ -176,14 +174,14 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
       <div class="tile t-muted"><div class="lbl">GDP growth, <span data-source="kpi" data-field="gdp_q">—</span></div><div class="num"><span data-source="kpi" data-field="gdp">—</span>%</div><div class="sub">was <span data-source="kpi" data-field="gdp_ya">—</span>% a year earlier</div></div>
       <div class="tile t-fx"><div class="lbl">Pesos per US dollar</div><div class="num">₱<span data-source="kpi" data-field="usd">—</span></div><div class="sub">monthly average, <span data-source="kpi" data-field="latest_label">—</span><span id="fx-mtd"></span><span id="fx-spot"></span></div></div>
       <div class="tile t-fx"><div class="lbl">Peso vs a year ago</div><div class="num bad"><span data-source="kpi" data-field="peso_weaker_pct">—</span><span id="peso-word">% weaker</span></div><div class="sub">ECB reference rates</div></div>
-      <div class="tile t-bad"><div class="lbl">Headline inflation</div><div class="num bad"><span data-source="kpi" data-field="infl">—</span>%</div><div class="sub">was <span data-source="kpi" data-field="infl_ya">—</span>% · target 2–4%</div></div>
-      <div class="tile t-fx"><div class="lbl">Dollar forecast, <span id="fc-label">—</span></div><div class="num">₱<span id="fc-value" data-source="fx_forecast" data-field="usd_php_forecast">—</span></div><div class="sub">range ₱<span id="fc-low" data-source="fx_forecast" data-field="low">—</span>–<span id="fc-high" data-source="fx_forecast" data-field="high">—</span> · trend from latest rate</div></div>
+      <div class="tile t-bad"><div class="lbl">Headline inflation</div><div class="num bad"><span data-source="kpi" data-field="infl">—</span>%</div><div class="sub">was <span data-source="kpi" data-field="infl_ya">—</span>%, target 2–4%</div></div>
+      <div class="tile t-fx"><div class="lbl">Dollar forecast, <span id="fc-label">—</span></div><div class="num">₱<span id="fc-value" data-source="fx_forecast" data-field="usd_php_forecast">—</span></div><div class="sub">range ₱<span id="fc-low" data-source="fx_forecast" data-field="low">—</span>–<span id="fc-high" data-source="fx_forecast" data-field="high">—</span>, trend from latest rate</div></div>
       <div class="tile t-muted"><div class="lbl">Purchasing power of ₱1</div><div class="num">₱<span data-source="kpi" data-field="power">—</span></div><div class="sub">2018 = ₱1.00</div></div>
     </div>
     <div class="grid3">
-      <div class="card"><h3>GDP growth by quarter</h3><p class="note">Real GDP, % vs same quarter a year earlier · PSA</p><div class="chart" id="gdp-chart" data-source="gdp"></div></div>
-      <div class="card"><h3>Pesos per US dollar</h3><p class="note">Monthly average · higher = stronger dollar · ECB · dashed: current month to date (provisional, ECB daily rates), then 12-month trend projected from the latest daily rate to year end, shaded 95% range</p><div class="chart" id="fx-chart" data-source="nat"></div></div>
-      <div class="card"><h3>Inflation: headline vs food</h3><p class="note">% vs a year earlier · shaded: BSP 2–4% target · PSA<span id="bsp-note"></span></p><div class="chart" id="infl-chart" data-source="nat"></div></div>
+      <div class="card"><h3>GDP growth by quarter</h3><p class="note">Real GDP, % vs same quarter a year earlier, PSA</p><div class="chart" id="gdp-chart" data-source="gdp"></div></div>
+      <div class="card"><h3>Pesos per US dollar</h3><p class="note">Monthly average, higher means a stronger dollar, ECB, dashed: current month to date (provisional, ECB daily rates), then 12-month trend projected from the latest daily rate to year end, shaded 95% range</p><div class="chart" id="fx-chart" data-source="nat"></div></div>
+      <div class="card"><h3>Inflation: headline vs food</h3><p class="note">% vs a year earlier, shaded: BSP 2–4% target, PSA<span id="bsp-note"></span></p><div class="chart" id="infl-chart" data-source="nat"></div></div>
     </div>
   </section>
 
@@ -198,10 +196,10 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
       <div class="tile t-ok"><div class="lbl">Best point in range</div><div class="num"><span data-source="kpi" data-field="kg_peak">—</span> kg</div><div class="sub">most rice per wage day</div></div>
     </div>
     <div class="grid">
-      <div class="card"><h3>Rice retail price, Philippines</h3><p class="note">Regular-milled, ₱ per kg · numbered lines: policy changes · PSA</p>
+      <div class="card"><h3>Rice retail price, Philippines</h3><p class="note">Regular-milled, ₱ per kg, numbered lines: policy changes, PSA</p>
         <div class="chart" id="rice-chart" data-source="nat"></div>
         <ul class="events" id="events-list" data-source="events"></ul></div>
-      <div class="card"><h3>Kg of rice one NCR minimum-wage day buys</h3><p class="note">NCR daily minimum wage ÷ NCR rice price · DOLE, PSA</p><div class="chart" id="kg-chart" data-source="nat"></div></div>
+      <div class="card"><h3>Kg of rice one NCR minimum-wage day buys</h3><p class="note">NCR daily minimum wage ÷ NCR rice price, DOLE, PSA</p><div class="chart" id="kg-chart" data-source="nat"></div></div>
     </div>
   </section>
 
@@ -213,7 +211,7 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
       <div class="tile t-muted"><div class="lbl">Lowest in the selected range</div><div class="num"><span data-source="kpi" data-field="hunger_low">—</span>%</div><div class="sub">SWS surveys</div></div>
     </div>
     <p class="hint" id="hunger-hint"></p>
-    <div class="card"><h3>Families experiencing involuntary hunger</h3><p class="note">% of families, per SWS survey · click a bar</p><div class="chart" id="hunger-chart" data-source="hunger"></div></div>
+    <div class="card"><h3>Families experiencing involuntary hunger</h3><p class="note">% of families, per SWS survey, click a bar</p><div class="chart" id="hunger-chart" data-source="hunger"></div></div>
   </section>
 
   <section class="page" id="regions" role="tabpanel" hidden>
@@ -229,8 +227,8 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
     </div>
     <p class="hint" id="sel-hint"></p>
     <div class="grid">
-      <div class="card"><h3>Rice inflation by region, latest month</h3><p class="note">% vs a year earlier · red: above national · dashed: national · PSA</p><div class="chart" id="region-chart" data-source="regions"></div></div>
-      <div class="card"><h3>Regional detail</h3><p class="note">Latest month · click a header to sort, a row to select</p>
+      <div class="card"><h3>Rice inflation by region, latest month</h3><p class="note">% vs a year earlier, red: above national, dashed: national, PSA</p><div class="chart" id="region-chart" data-source="regions"></div></div>
+      <div class="card"><h3>Regional detail</h3><p class="note">Latest month, click a header to sort, a row to select</p>
         <div class="tablewrap">
         <table id="region-table" data-source="regions" data-row-key="region_key">
           <thead><tr>
@@ -252,12 +250,12 @@ addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); })
     <h2>Stages of the process</h2>
     <p class="story">This dashboard and the Power BI report come from the same pipeline. Each stage has its own file in the project.</p>
     <div class="stages">
-      <div class="stage"><div class="no">1</div><h4>Extract</h4><div class="tool">Python · pandas</div><p>Pulls PSA OpenSTAT and ECB data through their APIs, adds SWS, wage-order and policy figures with source links, and saves one raw Excel workbook.</p></div>
-      <div class="stage"><div class="no">2</div><h4>Clean</h4><div class="tool">Power Query (M)</div><p>Unpivots month columns, turns PSA's “.” placeholders into nulls, parses dates, sets types, and joins PSA's two region-naming styles.</p></div>
-      <div class="stage"><div class="no">3</div><h4>Model</h4><div class="tool">Star schema</div><p>Fact tables for prices, inflation, FX, GDP and hunger, linked to a Calendar and a Region dimension.</p></div>
-      <div class="stage"><div class="no">4</div><h4>Calculate</h4><div class="tool">DAX</div><p>Measures for latest vs year-ago, peso weakening, months above target, kg of rice per wage, regional gaps.</p></div>
-      <div class="stage"><div class="no">5</div><h4>Visualize</h4><div class="tool">Power BI report</div><p>Story pages with slicers, cross-highlighting and drill-through, mirrored in this web dashboard.</p></div>
-      <div class="stage"><div class="no">6</div><h4>Validate &amp; share</h4><div class="tool">Python checks</div><p>Checks that every DAX column and measure exists, compares cards with expected values, then shares the .pbix.</p></div>
+      <div class="stage"><h4>Extract</h4><div class="tool">Python, pandas</div><p>Pulls PSA OpenSTAT and ECB data through their APIs, adds SWS, wage-order and policy figures with source links, and saves one raw Excel workbook.</p></div>
+      <div class="stage"><h4>Clean</h4><div class="tool">Power Query (M)</div><p>Unpivots month columns, turns PSA's “.” placeholders into nulls, parses dates, sets types, and joins PSA's two region-naming styles.</p></div>
+      <div class="stage"><h4>Model</h4><div class="tool">Star schema</div><p>Fact tables for prices, inflation, FX, GDP and hunger, linked to a Calendar and a Region dimension.</p></div>
+      <div class="stage"><h4>Calculate</h4><div class="tool">DAX</div><p>Measures for latest vs year-ago, peso weakening, months above target, kg of rice per wage, regional gaps.</p></div>
+      <div class="stage"><h4>Visualize</h4><div class="tool">Power BI report</div><p>Story pages with slicers, cross-highlighting and drill-through, mirrored in this web dashboard.</p></div>
+      <div class="stage"><h4>Validate &amp; share</h4><div class="tool">Python checks</div><p>Checks that every DAX column and measure exists, compares cards with expected values, then shares the .pbix.</p></div>
     </div>
   </section>
 </div>
@@ -357,7 +355,9 @@ dash.calc('above', {
       const d = document.createElement('div'); d.className = 'fail'; d.textContent = 'Failed to load'; el.appendChild(d);
     }
   };
-  const emptyMsg = (el, text) => { el.innerHTML = ''; el.classList.remove('dash-skeleton'); const d = document.createElement('div'); d.className = 'empty'; d.textContent = text; el.appendChild(d); };
+  const emptyMsg = (el, text) => { el.innerHTML = ''; el.classList.remove('dash-skeleton'); const d = document.createElement('div'); d.className = 'empty'; d.textContent = text; el.appendChild(d);
+    const b = document.createElement('button'); b.className = 'reset'; b.textContent = 'Reset filters';
+    b.onclick = () => document.querySelector('.fa .slicers:not([hidden]) .reset')?.click(); d.appendChild(b); };
   const makeTip = el => { const t = document.createElement('div'); t.className = 'tip'; el.appendChild(t); return t; };
   const showTip = (tip, el, x, y, lines) => {
     tip.replaceChildren();
@@ -645,10 +645,10 @@ dash.calc('above', {
     document.getElementById('fc-high').textContent = fe ? f2(fe.high) : '—';
     const mtd = fcd.status === 'ok' ? fcd.data.find(r => r.provisional) : null, toLatest = n.status === 'ok' && st.to === [...n.data].sort(byMonth).pop().month;
     const fd = dash.data('fx_daily'), spot = fd.status === 'ok' && fd.data.length ? fd.data[fd.data.length - 1] : null;
-    document.getElementById('fx-spot').textContent = spot && toLatest ? ` · latest daily ₱${f2(+spot.usd_php)} (${d3.utcFormat('%-d %b')(parse(spot.date))})` : '';
-    document.getElementById('fx-mtd').textContent = mtd && toLatest ? ` · ${fmtMonth(parse(mtd.month))} to date ₱${f2(mtd.usd_php_forecast)}` : '';
+    document.getElementById('fx-spot').textContent = spot && toLatest ? `, latest daily ₱${f2(+spot.usd_php)} (${d3.utcFormat('%-d %b')(parse(spot.date))})` : '';
+    document.getElementById('fx-mtd').textContent = mtd && toLatest ? `, ${fmtMonth(parse(mtd.month))} to date ₱${f2(mtd.usd_php_forecast)}` : '';
     const bs = dash.data('bsp'), bv = k => bs.status === 'ok' ? (bs.data.find(r => r.item === k) || {}).value : null;
-    document.getElementById('bsp-note').textContent = bv('inflation_forecast_2026_pct') ? ` · BSP forecast: ${f1(+bv('inflation_forecast_2026_pct'))}% for 2026, ${f1(+bv('inflation_forecast_2027_pct'))}% for 2027 · policy rate ${f1(+bv('policy_rate_pct'))}% (${d3.utcFormat('%-d %b %Y')(parse(bs.data[0].date))})` : '';
+    document.getElementById('bsp-note').textContent = bv('inflation_forecast_2026_pct') ? `, BSP forecast: ${f1(+bv('inflation_forecast_2026_pct'))}% for 2026, ${f1(+bv('inflation_forecast_2027_pct'))}% for 2027, policy rate ${f1(+bv('policy_rate_pct'))}% (${d3.utcFormat('%-d %b %Y')(parse(bs.data[0].date))})` : '';
     qbox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
 
     if (st.page === 'economy') {
@@ -662,7 +662,7 @@ dash.calc('above', {
       const fx = document.getElementById('fx-chart'), inf = document.getElementById('infl-chart');
       if (n.status === 'ok') {
         const fcr = dash.data('fx_forecast'), atLatest = rows.length && rows[rows.length - 1].month === [...n.data].sort(byMonth).pop().month;
-        lineChart(fx, rows, [{ key: 'usd_php', name: 'USD/PHP', color: '#2563EB', fmt: v => '₱' + f2(v) }], d3.format('.0f'), null, null, atLatest && fcr.status === 'ok' ? fcr.data : null);
+        lineChart(fx, rows, [{ key: 'usd_php', name: 'USD/PHP', color: dash.colors[1], fmt: v => '₱' + f2(v) }], d3.format('.0f'), null, null, atLatest && fcr.status === 'ok' ? fcr.data : null);
         lineChart(inf, rows, [
           { key: 'food_inflation_pct', name: 'Food', color: dash.colors[0], fmt: v => f1(v) + '%' },
           { key: 'headline_inflation_pct', name: 'All items', color: 'var(--ui-chart-muted)', fmt: v => f1(v) + '%' }
