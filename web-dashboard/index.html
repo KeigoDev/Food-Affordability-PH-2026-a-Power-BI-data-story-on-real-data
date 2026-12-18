@@ -228,7 +228,7 @@ dash.calc('kpi', {
 dash.calc('fx_forecast', {
   inputs: ['fx', 'fx_daily'],
   title: 'USD/PHP trend projection',
-  description: 'Linear trend fitted to the last 12 monthly USD/PHP averages (the newest can be a provisional month-to-date average), projected to December of the latest year from the latest daily rate (when it falls in the newest month), with a 95% range from the fit residuals. Provisional months are returned first as actuals.',
+  description: 'Linear trend fitted to the last 12 monthly USD/PHP averages (the newest can be a provisional month-to-date average), projected to December of the latest year (or 3 months into the next year once the latest month is December) from the latest daily rate (when it falls in the newest month), with a 95% range from the fit residuals. Provisional months are returned first as actuals.',
   fn: (fx, daily) => {
     const n = [...fx].sort((a, b) => a.month < b.month ? -1 : 1).slice(-12);
     if (n.length < 6) return [];
@@ -238,13 +238,14 @@ dash.calc('fx_forecast', {
     const sd = Math.sqrt(y.reduce((a, yi, i) => a + (yi - (my + slope * (x[i] - mx))) ** 2, 0) / (k - 2));
     const last = n[k - 1].month, yr = Number(last.slice(0, 4));
     // Start from the latest daily rate so the projection doesn't lag a fast move; fall back to the trend line.
-    // shortcut: counts whole months from the daily rate's month, ignoring the day of month; fine for a 1-2 month horizon.
+    // shortcut: counts whole months from the daily rate's month, ignoring the day of month; fine for a horizon of a few months.
     const spot = [...(daily || [])].sort((a, b) => a.date < b.date ? -1 : 1).pop();
     const start = spot && spot.date.slice(0, 7) === last.slice(0, 7) ? +spot.usd_php : my + slope * (k - 1 - mx);
     const out = n.filter(r => +r.provisional).map(r => ({ month: r.month, usd_php_forecast: +r.usd_php, low: +r.usd_php, high: +r.usd_php, provisional: 1 }));
-    for (let m = Number(last.slice(5, 7)) + 1, h = 1; m <= 12; m++, h++) {
-      const f = start + slope * h;
-      out.push({ month: `${yr}-${String(m).padStart(2, '0')}-01`, usd_php_forecast: Math.round(f * 100) / 100,
+    const lm = Number(last.slice(5, 7)), steps = lm === 12 ? 3 : 12 - lm;
+    for (let h = 1; h <= steps; h++) {
+      const f = start + slope * h, mi = lm + h - 1;
+      out.push({ month: `${yr + Math.floor(mi / 12)}-${String(mi % 12 + 1).padStart(2, '0')}-01`, usd_php_forecast: Math.round(f * 100) / 100,
                  low: Math.round((f - 1.96 * sd) * 100) / 100, high: Math.round((f + 1.96 * sd) * 100) / 100 });
     }
     return out;

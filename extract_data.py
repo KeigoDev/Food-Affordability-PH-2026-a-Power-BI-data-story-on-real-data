@@ -111,9 +111,9 @@ sheets["rice_policy_events"] = pd.DataFrame([
 
 # BSP outlook (Monetary Board decision): forecasts and policy rate, not measured inflation.
 sheets["bsp_outlook"] = pd.DataFrame([
-    ("2026-10-22", "policy_rate_pct", 5.5, "https://www.manilatimes.net/2026/10/27/business/top-business/inflation-threatens-prolonged-tightening/2454325"),
-    ("2026-10-22", "inflation_forecast_2026_pct", 6.1, "https://www.manilatimes.net/2026/10/27/business/top-business/inflation-threatens-prolonged-tightening/2454325"),
-    ("2026-10-22", "inflation_forecast_2027_pct", 6.0, "https://www.manilatimes.net/2026/10/27/business/top-business/inflation-threatens-prolonged-tightening/2454325"),
+    ("2026-12-17", "policy_rate_pct", 5.75, "https://www.manilatimes.net/2026/12/18/business/top-business/bsp-raises-key-rates-by-25bps/2493715"),
+    ("2026-12-17", "inflation_forecast_2026_pct", 5.9, "https://www.manilatimes.net/2026/12/18/business/top-business/bsp-raises-key-rates-by-25bps/2493715"),
+    ("2026-12-17", "inflation_forecast_2027_pct", 5.2, "https://www.manilatimes.net/2026/12/18/business/top-business/bsp-raises-key-rates-by-25bps/2493715"),
 ], columns=["date", "item", "value", "source"])
 
 # PSA labels regions differently in each table; this lookup lets Power Query join them.

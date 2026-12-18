@@ -1,0 +1,140 @@
+{
+  "build_pbip.py": {
+    "mtime": 1793169480.1982832,
+    "seen": 1793355003.610933,
+    "ast_hash": "8a999b505a478d9ac94f8de56e34f410",
+    "semantic_hash": "8a999b505a478d9ac94f8de56e34f410"
+  },
+  "build_web_dashboard.py": {
+    "mtime": 1793076879.9714777,
+    "seen": 1793355003.610935,
+    "ast_hash": "e8c56fcbb1101e3a27793d238ebdb607",
+    "semantic_hash": "e8c56fcbb1101e3a27793d238ebdb607"
+  },
+  "check_project.py": {
+    "mtime": 1793076879.9725957,
+    "seen": 1793355003.6109362,
+    "ast_hash": "ee21c94296843cba82683efea74ad11d",
+    "semantic_hash": "ee21c94296843cba82683efea74ad11d"
+  },
+  "clean_reference.py": {
+    "mtime": 1793076879.9711378,
+    "seen": 1793355003.610937,
+    "ast_hash": "27391a1a0aca052d65896ed04aab3824",
+    "semantic_hash": "27391a1a0aca052d65896ed04aab3824"
+  },
+  "extract_data.py": {
+    "mtime": 1793076879.970469,
+    "seen": 1793355003.610937,
+    "ast_hash": "78aa286d8e1871c24a59397a6d5b6f38",
+    "semantic_hash": "78aa286d8e1871c24a59397a6d5b6f38"
+  },
+  "powerbi/FoodAffordabilityPH.Report/report.json": {
+    "mtime": 1793169480.2835093,
+    "seen": 1793355003.610938,
+    "ast_hash": "f73622c5bfc0e5c8a9ac69a3eb71b437",
+    "semantic_hash": "f73622c5bfc0e5c8a9ac69a3eb71b437"
+  },
+  "preview_report.py": {
+    "mtime": 1792860086.2267597,
+    "seen": 1793355003.610938,
+    "ast_hash": "63a06e963ba15d08b1d6c7d9da3bd044",
+    "semantic_hash": "63a06e963ba15d08b1d6c7d9da3bd044"
+  },
+  "theme.json": {
+    "mtime": 1792860086.2261426,
+    "seen": 1793355003.6109388,
+    "ast_hash": "c54866b552b474941a99ae04e38f2599",
+    "semantic_hash": "c54866b552b474941a99ae04e38f2599"
+  },
+  "README.md": {
+    "mtime": 1793169488.7151406,
+    "seen": 1793355003.6109388,
+    "ast_hash": "7cba566e22ab70764ead80257bf075ae",
+    "semantic_hash": "7cba566e22ab70764ead80257bf075ae"
+  },
+  "graphify-out/converted/ph_food_economy_raw_f20bf734.md": {
+    "mtime": 1793354583.3959918,
+    "seen": 1793355003.61094,
+    "ast_hash": "90034c5d6b7a31894c3bbf4d64a36525",
+    "semantic_hash": "90034c5d6b7a31894c3bbf4d64a36525"
+  },
+  "index.html": {
+    "mtime": 1792887239.391807,
+    "seen": 1793355003.61094,
+    "ast_hash": "c528b617f970dda1505f8e9a00818a2d",
+    "semantic_hash": "c528b617f970dda1505f8e9a00818a2d"
+  },
+  "web-dashboard/index.html": {
+    "mtime": 1793076879.9722373,
+    "seen": 1793355003.61094,
+    "ast_hash": "ce6882021f419034417b575a029edc46",
+    "semantic_hash": "ce6882021f419034417b575a029edc46"
+  },
+  "measures.dax": {
+    "mtime": 1793169480.0809832,
+    "seen": 1793355003.610941,
+    "ast_hash": "9f9a44a09f97c61c28d9df8ff51b840c",
+    "semantic_hash": "9f9a44a09f97c61c28d9df8ff51b840c"
+  },
+  "power_query.m": {
+    "mtime": 1792860086.2277906,
+    "seen": 1793355003.610941,
+    "ast_hash": "ba65e104021fbed33b37137a3fc3d223",
+    "semantic_hash": "ba65e104021fbed33b37137a3fc3d223"
+  },
+  "logo.svg": {
+    "mtime": 1792860086.2297976,
+    "seen": 1793355003.610942,
+    "ast_hash": "add95b74922026c83ef3a767fe360efa",
+    "semantic_hash": "add95b74922026c83ef3a767fe360efa"
+  },
+  "preview/powerbi-page1-bigger-picture.jpg": {
+    "mtime": 1792860086.2360616,
+    "seen": 1793355003.610942,
+    "ast_hash": "9a17cbeb02dfe7b86a60056ac1bd1dde",
+    "semantic_hash": "9a17cbeb02dfe7b86a60056ac1bd1dde"
+  },
+  "preview/powerbi-page2-rice-shock.jpg": {
+    "mtime": 1792860086.2354932,
+    "seen": 1793355003.610942,
+    "ast_hash": "916d6d47de65e1234a242082e04b99a6",
+    "semantic_hash": "916d6d47de65e1234a242082e04b99a6"
+  },
+  "preview/powerbi-page3-hunger.jpg": {
+    "mtime": 1792860086.2372465,
+    "seen": 1793355003.610943,
+    "ast_hash": "1c27e8c398dcde4b4c6b8d3980904de3",
+    "semantic_hash": "1c27e8c398dcde4b4c6b8d3980904de3"
+  },
+  "preview/powerbi-page4-regions.jpg": {
+    "mtime": 1792860086.234309,
+    "seen": 1793355003.610943,
+    "ast_hash": "3bb4c2cc7d25e9a1765ad16d7fb1e40e",
+    "semantic_hash": "3bb4c2cc7d25e9a1765ad16d7fb1e40e"
+  },
+  "preview/web-page1-bigger-picture.jpg": {
+    "mtime": 1792860419.892377,
+    "seen": 1793355003.610943,
+    "ast_hash": "94427d993fe9dc86191f05e5ba8d529d",
+    "semantic_hash": "94427d993fe9dc86191f05e5ba8d529d"
+  },
+  "preview/web-page1-date-slicer-2026.jpg": {
+    "mtime": 1792860419.8952644,
+    "seen": 1793355003.610944,
+    "ast_hash": "c101bb28571cd6395620c9c67796dc04",
+    "semantic_hash": "c101bb28571cd6395620c9c67796dc04"
+  },
+  "preview/web-page3-hunger-click.jpg": {
+    "mtime": 1792860419.901279,
+    "seen": 1793355003.610944,
+    "ast_hash": "cd0691e3143ef745afe93e13c17423a1",
+    "semantic_hash": "cd0691e3143ef745afe93e13c17423a1"
+  },
+  "preview/web-page4-crossfilter-barmm.jpg": {
+    "mtime": 1792860419.8984563,
+    "seen": 1793355003.610945,
+    "ast_hash": "dd0c33ddc2fc0d3f47c14d1b88d48ccc",
+    "semantic_hash": "dd0c33ddc2fc0d3f47c14d1b88d48ccc"
+  }
+}
