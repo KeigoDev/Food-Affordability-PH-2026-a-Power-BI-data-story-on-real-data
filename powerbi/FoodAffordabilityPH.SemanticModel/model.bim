@@ -485,6 +485,39 @@
         ]
       },
       {
+        "name": "LastUpdate",
+        "columns": [
+          {
+            "name": "updated",
+            "dataType": "dateTime",
+            "sourceColumn": "updated",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "LastUpdate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(RawFile), null, true),",
+                "    Sheet = Source{[Item = \"about\", Kind = \"Sheet\"]}[Data],",
+                "    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),",
+                "    Extracted = Table.SelectRows(Promoted, each [item] = \"extracted_at_utc\"),",
+                "    // UTC -> Philippine time (UTC+8), then keep the date",
+                "    Updated = Table.AddColumn(Extracted, \"updated\", each DateTime.Date(DateTimeZone.SwitchZone(DateTimeZone.FromText([value]), 8)), type date),",
+                "    Result = Table.SelectColumns(Updated, {\"updated\"})",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
         "name": "Calendar",
         "dataCategory": "Time",
         "columns": [
@@ -902,6 +935,13 @@
               "    )"
             ],
             "formatString": "0.0"
+          },
+          {
+            "name": "Data Last Updated",
+            "expression": [
+              "\"Data last updated: \" & FORMAT ( CALCULATE ( MAX ( LastUpdate[updated] ), REMOVEFILTERS () ), \"d mmm yyyy\" )",
+              "    & \" · latest PSA month: \" & FORMAT ( CALCULATE ( MAX ( Inflation[month] ), REMOVEFILTERS () ), \"mmm yyyy\" )"
+            ]
           },
           {
             "name": "Headline",

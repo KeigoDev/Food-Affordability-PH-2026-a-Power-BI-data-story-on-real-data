@@ -43,16 +43,16 @@ The ready-made report is the Power BI Project **`powerbi/FoodAffordabilityPH.pbi
 ```
  1 EXTRACT        2 CLEAN            3 MODEL            4 CALCULATE       5 VISUALIZE        6 VALIDATE & SHARE
  Python       →   Power Query    →   Star schema    →   DAX measures  →   Report pages   →   check_project.py
- APIs → Excel     unpivot, types,    Calendar +         46 measures       4 story pages      + compare with
+ APIs → Excel     unpivot, types,    Calendar +         47 measures       4 story pages      + compare with
  (raw, messy)     nulls, joins       Region dims                          + interactivity    expected values
 ```
 
 | Stage | Tool | Input → output | Files |
 |---|---|---|---|
 | 1. Extract | Python (pandas) | PSA OpenSTAT API, ECB API, published releases → `raw/ph_food_economy_raw.xlsx` | `extract_data.py` |
-| 2. Clean & transform | Power Query (M) | raw Excel → 9 clean tables | `power_query.m` |
+| 2. Clean & transform | Power Query (M) | raw Excel → 10 clean tables | `power_query.m` |
 | 3. Model | Power BI Model view | tables → star schema with Calendar and Region dimensions | README stage 3 |
-| 4. Calculate | DAX | model → 46 measures | `measures.dax` |
+| 4. Calculate | DAX | model → 47 measures | `measures.dax` |
 | 5. Visualize | Power BI report | measures → 4 story pages + interactivity | README stage 5, `theme.json`, `logo.svg` |
 | 6. Validate & share | Python + Power BI | checks every layer agrees before sharing | `check_project.py`, `clean_reference.py` |
 
@@ -102,7 +102,7 @@ Then **Close & Apply**. To refresh with new months later, run `extract_data.py` 
 | `Region[region_key]` | `RicePrice[region_key]`, `Inflation[region_key]` |
 | `Calendar[Date]` | `RicePrice[month]`, `Inflation[month]`, `FX[month]`, `PesoPower[month]`, `Hunger[month]`, `GDP[quarter_start]` |
 
-`Wage` and `Events` stay unconnected; measures read them directly.
+`Wage`, `Events` and `LastUpdate` stay unconnected; measures read them directly.
 4. Hide the helper columns `rice_label` and `cpi_label` (right-click → Hide in report view).
 
 ### Stage 4 — Calculate (DAX)
@@ -114,7 +114,7 @@ Formatting:
 - **Decimal, 2 places:** `Rice Price…`, `USD PHP…`, `Peso Purchasing Power…`
 
 ### Stage 5 — Visualize (4 story pages)
-Apply the theme (**View → Themes → Browse** → `theme.json`), and put `logo.svg` (Insert → Image) top-left on every page.
+Apply the theme (**View → Themes → Browse** → `theme.json`), and put `logo.svg` (Insert → Image) top-left on every page. Every page also has a small `Data Last Updated` card under its title: the Philippine date `extract_data.py` last pulled the data (from the raw file's `about` sheet) and the newest PSA month. The web dashboard shows the same line at the top.
 
 **Page 1 · The bigger picture**
 - Cards: `GDP Growth (Latest)`, `USD PHP (Latest)`, `Peso Weakening YoY %`, `Headline Inflation (Latest)`, `Peso Purchasing Power (Latest)`
@@ -157,6 +157,7 @@ Apply the theme (**View → Themes → Browse** → `theme.json`), and put `logo
 
 | Measure | Expected |
 |---|---|
+| Data Last Updated | Data last updated: 20 Dec 2026 · latest PSA month: Nov 2026 |
 | Latest Month | 1 Nov 2026 |
 | Headline Inflation (Latest) | 7.4 |
 | Food Inflation (Latest) | 5.8 |
@@ -182,8 +183,8 @@ Apply the theme (**View → Themes → Browse** → `theme.json`), and put `logo
 |---|---|
 | `extract_data.py` | 1 · downloads the real data into Excel |
 | `raw/ph_food_economy_raw.xlsx` | 1 · output: raw, uncleaned workbook |
-| `power_query.m` | 2 · Power Query cleaning (11 queries) |
-| `measures.dax` | 3–4 · Calendar table + 46 DAX measures |
+| `power_query.m` | 2 · Power Query cleaning (12 queries) |
+| `measures.dax` | 3–4 · Calendar table + 47 DAX measures |
 | `theme.json`, `logo.svg` | 5 · colours, fonts and logo |
 | `clean_reference.py` | 6 · same cleaning in Python: expected values + web dashboard data |
 | `check_project.py` | 6 · pre-share consistency check |

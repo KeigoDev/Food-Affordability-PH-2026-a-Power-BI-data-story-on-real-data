@@ -164,3 +164,16 @@ let
     Typed = Table.TransformColumns(Promoted, {{"date", each Date.From(_), type date}, {"event", Text.From, type text}})
 in
     Typed
+
+
+// ===== Query 12: LastUpdate  (one row: the Philippine date extract_data.py last pulled the data) =====
+let
+    Source = Excel.Workbook(File.Contents(RawFile), null, true),
+    Sheet = Source{[Item = "about", Kind = "Sheet"]}[Data],
+    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),
+    Extracted = Table.SelectRows(Promoted, each [item] = "extracted_at_utc"),
+    // UTC -> Philippine time (UTC+8), then keep the date
+    Updated = Table.AddColumn(Extracted, "updated", each DateTime.Date(DateTimeZone.SwitchZone(DateTimeZone.FromText([value]), 8)), type date),
+    Result = Table.SelectColumns(Updated, {"updated"})
+in
+    Result

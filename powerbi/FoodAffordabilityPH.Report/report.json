@@ -14,11 +14,20 @@
       "visualContainers": [
         {
           "x": 20,
-          "y": 10,
+          "y": 4,
           "z": 0,
           "width": 880,
-          "height": 60,
-          "config": "{\"name\": \"8666fdea48475509a7bc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 880, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Growth is slowing, the dollar is strong, and inflation is back\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 44,
+          "config": "{\"name\": \"29c5add63bd55204a7e0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 4, \"z\": 0, \"width\": 880, \"height\": 44}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Growth is slowing, the dollar is strong, and inflation is back\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 48,
+          "z": 0,
+          "width": 440,
+          "height": 30,
+          "config": "{\"name\": \"8b21ba66c6165abca2cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 48, \"z\": 0, \"width\": 440, \"height\": 30}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Data Last Updated\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Data Last Updated\"}, \"Name\": \"_Measures.Data Last Updated\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -116,11 +125,20 @@
       "visualContainers": [
         {
           "x": 20,
-          "y": 10,
+          "y": 4,
           "z": 0,
           "width": 880,
-          "height": 60,
-          "config": "{\"name\": \"bb9a9e81a6dc5639ad9d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 880, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Import policy swung rice prices down, then sharply up\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 44,
+          "config": "{\"name\": \"b60d573cf6265f55b553\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 4, \"z\": 0, \"width\": 880, \"height\": 44}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Import policy swung rice prices down, then sharply up\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 48,
+          "z": 0,
+          "width": 440,
+          "height": 30,
+          "config": "{\"name\": \"8b21ba66c6165abca2cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 48, \"z\": 0, \"width\": 440, \"height\": 30}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Data Last Updated\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Data Last Updated\"}, \"Name\": \"_Measures.Data Last Updated\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -218,11 +236,20 @@
       "visualContainers": [
         {
           "x": 20,
-          "y": 10,
+          "y": 4,
           "z": 0,
           "width": 880,
-          "height": 60,
-          "config": "{\"name\": \"ad424cbc891a5244bd08\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 880, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Hunger stays stubbornly high\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 44,
+          "config": "{\"name\": \"59a99598b58354a19524\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 4, \"z\": 0, \"width\": 880, \"height\": 44}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Hunger stays stubbornly high\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 48,
+          "z": 0,
+          "width": 440,
+          "height": 30,
+          "config": "{\"name\": \"8b21ba66c6165abca2cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 48, \"z\": 0, \"width\": 440, \"height\": 30}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Data Last Updated\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Data Last Updated\"}, \"Name\": \"_Measures.Data Last Updated\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -275,11 +302,20 @@
       "visualContainers": [
         {
           "x": 20,
-          "y": 10,
+          "y": 4,
           "z": 0,
           "width": 1240,
-          "height": 60,
-          "config": "{\"name\": \"b85a0057ce9650d1b34d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 1240, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Rice inflation by region: where relief should go first\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 44,
+          "config": "{\"name\": \"43d1f1de3e2c513b9302\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 4, \"z\": 0, \"width\": 1240, \"height\": 44}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Rice inflation by region: where relief should go first\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 48,
+          "z": 0,
+          "width": 440,
+          "height": 30,
+          "config": "{\"name\": \"8b21ba66c6165abca2cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 48, \"z\": 0, \"width\": 440, \"height\": 30}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Data Last Updated\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Data Last Updated\"}, \"Name\": \"_Measures.Data Last Updated\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
           "filters": "[]"
         },
         {

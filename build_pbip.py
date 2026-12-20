@@ -31,7 +31,7 @@ def fmt(name):
     if name.startswith(("Rice Price", "USD PHP", "Peso Purchasing", "NCR Rice Price")): return "0.00"
     if name.startswith(("Months Above", "NCR Min Wage", "Inflation Target")): return "0"
     if name in ("Selected Region Key", "Inflation Status", "Rice Pressure Flag", "Latest GDP Quarter Label",
-                "Headline", "Economy Headline", "Inflation Colour", "Rice Pressure Colour"): return None
+                "Headline", "Economy Headline", "Inflation Colour", "Rice Pressure Colour", "Data Last Updated"): return None
     return "0.0"
 
 
@@ -47,6 +47,7 @@ tables = {
     "Hunger": [("survey", S), ("month", D), ("hunger_pct", N), ("source", S)],
     "Wage": [("wage_order", S), ("effective_date", D), ("daily_wage_php", N), ("source", S)],
     "Events": [("date", D), ("event", S), ("source", S)],
+    "LastUpdate": [("updated", D)],
 }
 hidden = {("Region", "rice_label"), ("Region", "cpi_label"), ("RicePrice", "region_key"), ("Inflation", "region_key")}
 
@@ -122,7 +123,7 @@ def ref(table, field):
     return table, field
 
 
-def visual(vtype, x, y, w, h, roles, title=None, z=0):
+def visual(vtype, x, y, w, h, roles, title=None, z=0, objects=None):
     """roles: {projection role: [(table, field), ...]}"""
     froms, selects, projections = {}, [], {}
     for role, items in roles.items():
@@ -137,6 +138,7 @@ def visual(vtype, x, y, w, h, roles, title=None, z=0):
     sv = {"visualType": vtype, "projections": projections,
           "prototypeQuery": {"Version": 2, "From": [{"Name": a, "Entity": t, "Type": 0} for t, a in froms.items()], "Select": selects},
           "drillFilterOtherVisuals": True}
+    if objects: sv["objects"] = objects
     if title:
         sv["vcObjects"] = {"title": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}},
                                                      "text": {"expr": {"Literal": {"Value": "'" + title.replace("'", "''") + "'"}}}}}]}
@@ -161,10 +163,14 @@ month = ("Calendar", "Month Start")
 # Same date slicer on pages 1-3: the cards show its last month (see measures.dax)
 slicer_dates = lambda: visual("slicer", 920, 10, 340, 60, {"Values": [month]}, "Date range")
 cards = lambda items, y=80: [visual("card", 20 + i * 250, y, 240, 110, {"Values": [(M, f)]}, t) for i, (f, t) in enumerate(items)]
+literal = lambda v: {"expr": {"Literal": {"Value": v}}}
+# Small one-line card under each page title
+last_update = lambda: visual("card", 20, 48, 440, 30, {"Values": [(M, "Data Last Updated")]}, objects={
+    "labels": [{"properties": {"fontSize": literal("10D")}}], "categoryLabels": [{"properties": {"show": literal("false")}}]})
 
 pages = [
     ("1 · Bigger picture", [
-        textbox(20, 10, 880, 60, "Growth is slowing, the dollar is strong, and inflation is back"), slicer_dates(),
+        textbox(20, 4, 880, 44, "Growth is slowing, the dollar is strong, and inflation is back"), last_update(), slicer_dates(),
         *cards([("GDP Growth (Latest)", "GDP growth, latest quarter (%)"), ("USD PHP (Latest)", "Pesos per US dollar"),
                 ("Peso Weakening YoY %", "Peso weaker vs a year ago"), ("Headline Inflation (Latest)", "Headline inflation (%)"),
                 ("Peso Purchasing Power (Latest)", "Purchasing power of ₱1 (2018 = 1)")]),
@@ -173,7 +179,7 @@ pages = [
         visual("lineChart", 860, 210, 400, 490, {"Category": [month], "Y": [(M, "Headline Inflation"), (M, "Food Inflation")]}, "Inflation: headline vs food (%), BSP target 2–4%"),
     ]),
     ("2 · The rice shock", [
-        textbox(20, 10, 880, 60, "Import policy swung rice prices down, then sharply up"), slicer_dates(),
+        textbox(20, 4, 880, 44, "Import policy swung rice prices down, then sharply up"), last_update(), slicer_dates(),
         *cards([("Rice Price (Latest)", "Rice, regular-milled (₱/kg)"), ("Rice Price Change YoY %", "Rice price vs a year ago"),
                 ("Rice Inflation (Latest)", "Rice inflation (%)"), ("Kg Rice per NCR Wage (Latest)", "Kg of rice per NCR wage day"),
                 ("Kg Rice per NCR Wage (Peak)", "Best point (kg)")]),
@@ -182,12 +188,12 @@ pages = [
         visual("tableEx", 20, 555, 1240, 150, {"Values": [("Events", "date"), ("Events", "event")]}, "What changed: rice import policy"),
     ]),
     ("3 · Hunger", [
-        textbox(20, 10, 880, 60, "Hunger stays stubbornly high"), slicer_dates(),
+        textbox(20, 4, 880, 44, "Hunger stays stubbornly high"), last_update(), slicer_dates(),
         *cards([("Hunger Rate (Latest)", "Families going hungry, latest SWS (%)"), ("Hunger Rate (Low)", "Lowest in the selected range (%)")]),
         visual("clusteredColumnChart", 20, 210, 1240, 490, {"Category": [("Hunger", "month")], "Y": [(M, "Hunger Rate")]}, "Families experiencing involuntary hunger, per SWS survey (%)"),
     ]),
     ("4 · Where it hurts most", [
-        textbox(20, 10, 1240, 60, "Rice inflation by region: where relief should go first"),
+        textbox(20, 4, 1240, 44, "Rice inflation by region: where relief should go first"), last_update(),
         visual("slicer", 20, 80, 300, 110, {"Values": [("Region", "island_group")]}, "Island group"),
         *[visual("card", 340 + i * 310, 80, 300, 110, {"Values": [(M, f)]}, t) for i, (f, t) in enumerate(
             [("Rice Inflation (National Latest)", "National rice inflation (%)"), ("Headline Inflation (Latest)", "Headline inflation (%)"),

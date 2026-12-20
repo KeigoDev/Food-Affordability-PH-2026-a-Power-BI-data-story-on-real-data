@@ -20,6 +20,7 @@ schema = {
     "Hunger": {"survey", "month", "hunger_pct", "source"},
     "Wage": {"wage_order", "effective_date", "daily_wage_php", "source"},
     "Events": {"date", "event", "source"},
+    "LastUpdate": {"updated"},
     "Calendar": {"Date", "Year", "Month Start", "Month", "Month Number", "Quarter"},
 }
 
@@ -61,7 +62,7 @@ for name, body in measures.items():
 assert len(measures) >= 40, f"only parsed {len(measures)} measures - parser broken?"
 
 # 3) clean data (from clean_reference.py): complete and plausible
-for f in ("national_monthly.csv", "fx_monthly.csv", "regions_latest.csv", "gdp_quarterly.csv", "hunger_sws.csv", "rice_policy_events.csv", "bsp_outlook.csv"):
+for f in ("national_monthly.csv", "fx_monthly.csv", "regions_latest.csv", "gdp_quarterly.csv", "hunger_sws.csv", "rice_policy_events.csv", "bsp_outlook.csv", "last_updated.csv"):
     d = pd.read_csv(root / "data" / f)
     if d.isna().any().any(): errors.append(f"data/{f} has blanks")
 nat = pd.read_csv(root / "data" / "national_monthly.csv")

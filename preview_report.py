@@ -11,6 +11,7 @@ gdp = pd.read_csv(ROOT / "data/gdp_quarterly.csv")
 hun = pd.read_csv(ROOT / "data/hunger_sws.csv")
 reg = pd.read_csv(ROOT / "data/regions_latest.csv")
 ev = pd.read_csv(ROOT / "data/rice_policy_events.csv")
+upd = pd.to_datetime(pd.read_csv(ROOT / "data/last_updated.csv").updated[0])
 l, ya = nat.iloc[-1], nat[nat.month == f"{int(nat.iloc[-1].month[:4]) - 1}{nat.iloc[-1].month[4:]}"].iloc[0]
 pct = lambda a, b: f"{(b / a - 1) * 100:.1f}%"
 
@@ -21,6 +22,7 @@ cards = {
     "Rice Price Change YoY %": pct(ya.rice_price_php_kg, l.rice_price_php_kg), "Rice Inflation (Latest)": f"{l.rice_inflation_pct:.1f}",
     "Kg Rice per NCR Wage (Latest)": f"{l.kg_rice_per_ncr_wage:.1f}", "Kg Rice per NCR Wage (Peak)": f"{nat.kg_rice_per_ncr_wage.max():.1f}",
     "Hunger Rate (Latest)": f"{hun.iloc[-1].hunger_pct:.1f}", "Hunger Rate (Low)": f"{hun.hunger_pct.min():.1f}",
+    "Data Last Updated": f"Data last updated: {upd.day} {upd:%b %Y} · latest PSA month: {pd.to_datetime(l.month):%b %Y}",
     "Rice Inflation (National Latest)": f"{l.rice_inflation_pct:.1f}",
 }
 series = {  # measure -> (labels, values)
@@ -62,7 +64,7 @@ def body(sv, w, h):
     if t == "textbox":
         return f'<div class="tb">{html.escape(sv["objects"]["general"][0]["properties"]["paragraphs"][0]["textRuns"][0]["value"])}</div>'
     if t == "card":
-        return f'<div class="card">{cards[meas[0]]}</div>'
+        return f'<div class="{"upd" if meas[0] == "Data Last Updated" else "card"}">{cards[meas[0]]}</div>'
     if t == "slicer":
         return '<div class="sl">' + "".join(f"<span>☐ {g}</span>" for g in ["Luzon", "Mindanao", "National", "Visayas"]) + "</div>"
     if t in ("lineChart", "clusteredColumnChart"):
@@ -102,7 +104,7 @@ h2{{font-size:15px;margin:22px 0 6px}}
 .v{{position:absolute;background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:6px 8px;box-sizing:border-box;overflow:hidden}}
 .tbv{{background:none;border:0}} .tb{{font-size:24px;font-weight:700}}
 h4{{margin:0 0 4px;font-size:12px;font-weight:600}} .card{{font-family:Georgia,serif;font-size:32px;margin-top:10px}}
-.sl span{{display:block;font-size:12px;margin:2px 0}}
+.upd{{font-size:13px;text-align:center}} .sl span{{display:block;font-size:12px;margin:2px 0}}
 .hb{{display:flex;align-items:center;font-size:11px;margin:3px 0}} .hb span{{width:130px;text-align:right;padding-right:6px}}
 .hb i{{display:block;height:14px;background:#C2410C;border-radius:3px}} .hb b{{font-weight:400;padding-left:4px}}
 table{{border-collapse:collapse;font-size:11px;width:100%}} td,th{{border-bottom:1px solid #eee;padding:3px 5px;text-align:left}}

@@ -61,6 +61,9 @@ wage["daily_wage_php"] = num(wage["daily_wage_php"])
 events = raw["rice_policy_events"]
 bsp = raw["bsp_outlook"][["date", "item", "value"]].assign(value=lambda d: num(d["value"]))
 
+about = raw["about"].set_index("item")["value"]
+updated = pd.to_datetime(about["extracted_at_utc"]).tz_convert("Asia/Manila").date()
+
 # ---- web dashboard tables (flattened) ----
 ym = lambda s: s.dt.strftime("%Y-%m-%d")
 pick = lambda key, item: infl[(infl.region_key == key) & (infl["item"] == item)].set_index("month")["yoy_pct"]
@@ -119,4 +122,6 @@ hunger_out.to_csv(out / "hunger_sws.csv", index=False)
 events.to_csv(out / "rice_policy_events.csv", index=False)
 assert bsp["value"].between(0, 20).all() and bsp["item"].is_unique
 bsp.to_csv(out / "bsp_outlook.csv", index=False)
+pd.DataFrame({"updated": [updated]}).to_csv(out / "last_updated.csv", index=False)
+print("data last updated:", updated)
 print("latest month:", latest.date(), "| rows:", len(nat), len(regions), len(gdp), len(hunger_out), len(events))

@@ -166,6 +166,11 @@ Kg Rice per NCR Wage (Peak) =
         RETURN CALCULATE ( [Kg Rice per NCR Wage], REMOVEFILTERS ( 'Calendar' ), 'Calendar'[Month Start] = ms )
     )
 
+// ---------- Data freshness (small card at the top of every page; ignores all slicers) ----------
+Data Last Updated =
+"Data last updated: " & FORMAT ( CALCULATE ( MAX ( LastUpdate[updated] ), REMOVEFILTERS () ), "d mmm yyyy" )
+    & " · latest PSA month: " & FORMAT ( CALCULATE ( MAX ( Inflation[month] ), REMOVEFILTERS () ), "mmm yyyy" )
+
 // ---------- Story headlines (bind to text boxes or cards) ----------
 Headline =
 "Inflation " & FORMAT ( [Headline Inflation (Latest)], "0.0" ) & "% · rice "
