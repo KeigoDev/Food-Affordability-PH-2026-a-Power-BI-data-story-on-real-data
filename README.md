@@ -10,7 +10,7 @@ In 2026, the Philippine economy is slowing while prices climb again, and rice, t
 | Headline inflation | **7.4%** (Nov 2026) | 1.5% (Nov 2025) | PSA CPI |
 | Rice inflation | **+19.8%** | −15.4% | PSA CPI |
 | Rice retail price, regular-milled | **₱49.80/kg** | ₱40.29/kg (+23.6%) | PSA |
-| US dollar | **₱63.55** Nov average (Dec 2026 average so far: ₱64.07; latest daily rate ₱64.14 on 18 Dec) | ₱58.88 (peso 7.9% weaker) | ECB, BAP |
+| US dollar | **₱63.55** Nov average (Dec 2026 average so far: ₱64.10; latest daily rate ₱64.23 on 22 Dec) | ₱58.88 (peso 7.9% weaker) | ECB, BAP |
 | BSP outlook (17 Dec 2026) | policy rate raised 0.25 pt to **5.75%** (fifth straight hike); inflation forecast cut to **5.9%** for 2026 and **5.2%** for 2027 | — | [BSP via Manila Times](https://www.manilatimes.net/2026/12/18/business/top-business/bsp-raises-key-rates-by-25bps/2493715) |
 | GDP growth | **2.1%** (Q3 2026) | 4.0% (Q3 2025) | PSA |
 | Purchasing power of ₱1 (2018 = 1.00) | **₱0.72** | ₱0.78 | PSA |
@@ -34,7 +34,7 @@ The ready-made report is the Power BI Project **`powerbi/FoodAffordabilityPH.pbi
 `preview/powerbi-page*.jpg` shows where each visual sits and what it should show. These images are drawn from the report file by `preview_report.py`; they aren't Power BI screenshots.
 
 ## Interactive web dashboard
-**Every KPI follows the filters.** The cards and story numbers show the **To** month of the date slicer compared with 12 months earlier, and lows and peaks are measured within the selected range. On page 4, the island-group slicer switches the cards to that group's average and recounts the regions above the national rate (regional data is the latest-month snapshot, so the date slicer doesn't apply there). Page 1 also shows a **dollar forecast** to December of the latest year, or 3 months ahead once the latest month is December (now March 2027: ₱65.60, range ₱64.67–66.53; January ₱64.63): the straight-line trend of the last 12 monthly USD/PHP averages (about +₱0.49 a month), started from the latest ECB daily rate (₱64.14 on 18 Dec) so it doesn't lag a fast-moving peso, with a 95% range. The newest month can be **provisional**: until the ECB publishes a month's average, `extract_data.py` averages its daily rates so far (December 2026 to the 18th) and marks the row `PROVISIONAL`; it is saved to `data/fx_monthly.csv`, shown on the chart as the first dashed step, and used in the forecast fit. It's a simple projection, not an official forecast, and it shows only when the date range ends at the latest month.
+**Every KPI follows the filters.** The cards and story numbers show the **To** month of the date slicer compared with 12 months earlier, and lows and peaks are measured within the selected range. On page 4, the island-group slicer switches the cards to that group's average and recounts the regions above the national rate (regional data is the latest-month snapshot, so the date slicer doesn't apply there). Page 1 also shows a **dollar forecast** to December of the latest year, or 3 months ahead once the latest month is December (now March 2027: ₱65.69, range ₱64.76–66.63; January ₱64.72): the straight-line trend of the last 12 monthly USD/PHP averages (about +₱0.49 a month), started from the latest ECB daily rate (₱64.23 on 22 Dec) so it doesn't lag a fast-moving peso, with a 95% range. The newest month can be **provisional**: until the ECB publishes a month's average, `extract_data.py` averages its daily rates so far (December 2026 to the 22nd) and marks the row `PROVISIONAL`; it is saved to `data/fx_monthly.csv`, shown on the chart as the first dashed step, and used in the forecast fit. It's a simple projection, not an official forecast, and it shows only when the date range ends at the latest month.
 
 **Double-click `dashboard.html`** to open the interactive dashboard in any browser (it needs internet once to load the d3 chart library). It's a single file with the real data built in, and it follows your light/dark system theme. The header has two download buttons: **Download Power BI project (.pbip)** gives a zip with the Power BI project, raw data, theme, logo, DAX, Power Query and this guide (also saved as `downloads/FoodAffordabilityPH_PowerBI.zip`), and **Download raw data (Excel)** gives the extracted workbook. Both files are built into `dashboard.html`, so the buttons work even when the HTML is shared on its own. After refreshing the data, rebuild it with `python3 build_web_dashboard.py`. Its page source is `web-dashboard/index.html`. It has the same 4 pages (as tabs), a date-range slicer (From/To, "Last 12 months", "2026 only"), an island-group slicer, cross-filtering (click a region and the cards switch to it), sortable tables, hover tooltips, and click-to-compare on the hunger chart. Screenshots: `preview/web-*.jpg`.
 
@@ -157,7 +157,7 @@ Apply the theme (**View → Themes → Browse** → `theme.json`), and put `logo
 
 | Measure | Expected |
 |---|---|
-| Data Last Updated | Data last updated: 20 Dec 2026 · latest PSA month: Nov 2026 |
+| Data Last Updated | Data last updated: 23 Dec 2026 · latest PSA month: Nov 2026 |
 | Latest Month | 1 Nov 2026 |
 | Headline Inflation (Latest) | 7.4 |
 | Food Inflation (Latest) | 5.8 |
@@ -203,7 +203,7 @@ python3 extract_data.py && python3 clean_reference.py && python3 check_project.p
 - PSA revises recent months, so re-run stage 1 before presenting. GDP for Q4 2026 wasn't released at extraction time (PSA revised Q2 2026 from 2.3% to 2.4%). SWS hadn't published a Q4 2026 hunger survey yet.
 - SWS releases are taken from news reports of the official SWS results; check them against [sws.org.ph](https://www.sws.org.ph) if you cite them formally.
 - The wage is NCR's; other regions have their own wage boards. That's why "kg of rice per wage" uses NCR rice prices.
-- The NCR wage order NCR-28 (₱755) took effect 26 Sep 2026, so it first shows in October data.
+- The NCR wage order NCR-28 (₱755) took effect 26 Sep 2026, so it first shows in October data. The earlier order NCR-27 (₱85 in two tranches from 25 Jul 2026) never took effect: a Pasig court stopped it (injunction of 13 Aug 2026), and NCR-28 replaced its first tranche, so August and September still use ₱695.
 
 ## 5. Interview / portfolio talking points
 - **Problem:** a rice price shock on top of a weaker peso and slower growth. Inflation is back above target and hunger is stuck above 20%.

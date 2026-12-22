@@ -7,7 +7,7 @@
 // ---------- Calendar (Modeling > New table) ----------
 // Calendar =
 // ADDCOLUMNS (
-//     CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+//     CALENDAR ( DATE ( 2023, 1, 1 ), EOMONTH ( MAX ( FX[month] ), 0 ) ),  -- ends with the newest month of data, so new years appear by themselves
 //     "Year", YEAR ( [Date] ),
 //     "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
 //     "Month", FORMAT ( [Date], "mmm yyyy" ),

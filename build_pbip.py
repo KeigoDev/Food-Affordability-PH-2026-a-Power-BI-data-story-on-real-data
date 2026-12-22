@@ -67,7 +67,7 @@ for t, cols in tables.items():
         "partitions": [{"name": t, "mode": "import", "source": {"type": "m", "expression": queries[t].splitlines()}}],
     })
 
-calendar_dax = ('ADDCOLUMNS ( CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2026, 12, 31 ) ), '
+calendar_dax = ('ADDCOLUMNS ( CALENDAR ( DATE ( 2023, 1, 1 ), EOMONTH ( MAX ( FX[month] ), 0 ) ), '
                 '"Year", YEAR ( [Date] ), "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ), '
                 '"Month", FORMAT ( [Date], "mmm yyyy" ), "Month Number", YEAR ( [Date] ) * 100 + MONTH ( [Date] ), '
                 '"Quarter", YEAR ( [Date] ) & " Q" & QUARTER ( [Date] ) )')

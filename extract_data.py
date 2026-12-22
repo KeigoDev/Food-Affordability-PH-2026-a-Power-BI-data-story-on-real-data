@@ -19,7 +19,9 @@ ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "raw" / "ph_food_economy_raw.xlsx"
 PSA = "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/"
 HEAD = {"User-Agent": "Mozilla/5.0 (portfolio data project)", "Content-Type": "application/json"}
-YEARS = ("2024", "2025", "2026")
+# Every year from 2024 to now, so a new year's first months load without editing the script.
+THIS_YEAR = datetime.now(timezone.utc).year
+YEARS = tuple(str(y) for y in range(2024, THIS_YEAR + 1))
 
 
 def http(url, body=None):
@@ -65,7 +67,7 @@ print("PSA GDP growth ...")
 sheets["psa_gdp_growth"] = psa_table("2B/NA/QT/1SUM/0022B5BEXQ2.px", {
     "Type of Expenditure": lambda t: t.strip(".") == "Gross Domestic Product",
     "Type of Valuation": lambda t: t == "At Constant 2018 Prices",
-    "Year": lambda t: t in ("2022-2023", "2023-2024", "2024-2025", "2025-2026")})
+    "Year": lambda t: t in {f"{y - 1}-{y}" for y in range(2023, THIS_YEAR + 1)}})
 
 print("ECB exchange rates ...")
 ecb = http("https://data-api.ecb.europa.eu/service/data/EXR/M.PHP+USD.EUR.SP00.A?startPeriod=2024-01&format=csvdata")
@@ -97,14 +99,15 @@ sheets["sws_hunger"] = pd.DataFrame([
 ], columns=["survey", "fieldwork_start", "hunger_pct", "source"])
 
 sheets["ncr_min_wage"] = pd.DataFrame([
-    ("Wage Order NCR-24", "2023-07-16", 610, "https://nwpc.dole.gov.ph/regionandwages/current-real-minimum-wage-rates/"),
-    ("Wage Order NCR-25", "2024-07-17", 645, "https://www.pna.gov.ph/articles/1227990"),
-    ("Wage Order NCR-26", "2025-07-18", 695, "https://www.sunstar.com.ph/manila/ncr-wage-hike-starts-july-25"),
+    ("Wage Order NCR-24", "2023-07-16", 610, "https://www.gmanetwork.com/news/topstories/nation/875423/dole-p40-ncr-minimum-wage-hike-to-take-effect-despite-appeal/story/"),
+    ("Wage Order NCR-25", "2024-07-17", 645, "https://www.philstar.com/nation/2024/07/15/2370291/p35-wage-hike-metro-manila-starts-july-17"),
+    ("Wage Order NCR-26", "2025-07-18", 695, "https://ptvnews.ph/p50-minimum-wage-hike-in-ncr-effective-july-18-dole/"),
+    # NCR-27 (P85 in two tranches from 25 Jul 2026) never took effect: a Pasig RTC injunction (13 Aug 2026) stopped it, and NCR-28 replaced its first tranche.
     ("Wage Order NCR-28", "2026-09-26", 755, "https://www.gmanetwork.com/news/money/economy/1003769/dole-p60-wage-hike-in-ncr-takes-effect-sept-26/story/"),
 ], columns=["wage_order", "effective_date", "daily_wage_php", "source"])
 
 sheets["rice_policy_events"] = pd.DataFrame([
-    ("2024-07-05", "Rice import tariff cut from 35% to 15% (EO 62)", "https://portcalls.com/marcos-issues-eo-62-modifying-import-tariffs-including-on-rice"),
+    ("2024-07-08", "Rice import tariff cut from 35% to 15% (EO 62)", "https://www.da.gov.ph/?p=83320"),
     ("2025-09-01", "Imports of regular and well-milled rice suspended (EO 93)", "https://portcalls.com/ph-rice-import-ban-extended-to-end-2025/"),
     ("2026-01-01", "Price-indexed rice tariff (15-35%) starts; imports resume (EO 105)", "https://www.fas.usda.gov/data/gain/2026/02/philippines-philippines-implements-quarterly-rice-import-tariff-adjustment-based-international"),
 ], columns=["date", "event", "source"])

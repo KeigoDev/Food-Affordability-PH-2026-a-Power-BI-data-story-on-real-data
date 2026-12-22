@@ -481,10 +481,10 @@ dash.calc('above', {
   const fromSel = document.getElementById('from-month'), toSel = document.getElementById('to-month');
   fromSel.addEventListener('change', () => { st.from = fromSel.value; if (st.to < st.from) st.to = st.from; draw(); });
   toSel.addEventListener('change', () => { st.to = toSel.value; if (st.from > st.to) st.from = st.to; draw(); });
-  const quick = [['All', null], ['Last 12 months', 12], ['2026 only', 'year']];
+  const quick = [['All', null], ['Last 12 months', 12], ['Latest year only', 'year']];
   const qbox = document.getElementById('quick-range');
   quick.forEach(([label, v]) => {
-    const b = document.createElement('button'); b.textContent = label; b.dataset.q = label;
+    const b = document.createElement('button'); b.textContent = label; b.dataset.q = v === 'year' ? 'year' : label;
     b.addEventListener('click', () => {
       const months = [...fromSel.options].map(o => o.value);
       const last = months[months.length - 1];
@@ -558,6 +558,7 @@ dash.calc('above', {
       if (fromSel.options.length !== months.length) {
         [fromSel, toSel].forEach(sel => { sel.replaceChildren(...months.map(m => { const o = document.createElement('option'); o.value = m; o.textContent = fmtMonth(parse(m)); return o; })); });
       }
+      qbox.querySelector('[data-q=year]').textContent = `${months[months.length - 1].slice(0, 4)} only`;
       if (!st.from) st.from = months[0];
       if (!st.to) st.to = months[months.length - 1];
       fromSel.value = st.from; toSel.value = st.to;
@@ -584,7 +585,8 @@ dash.calc('above', {
     document.getElementById('last-updated').textContent = up.status === 'ok' && up.data.length ? d3.utcFormat('%-d %b %Y')(parse(up.data[0].updated)) : '—';
     document.getElementById('latest-psa').textContent = n.status === 'ok' ? fmtMonth(parse([...n.data].sort(byMonth).pop().month)) : '—';
     const bs = dash.data('bsp'), bv = k => bs.status === 'ok' ? (bs.data.find(r => r.item === k) || {}).value : null;
-    document.getElementById('bsp-note').textContent = bv('inflation_forecast_2026_pct') ? `, BSP forecast: ${f1(+bv('inflation_forecast_2026_pct'))}% for 2026, ${f1(+bv('inflation_forecast_2027_pct'))}% for 2027, policy rate ${+bv('policy_rate_pct')}% (${d3.utcFormat('%-d %b %Y')(parse(bs.data[0].date))})` : '';
+    const fcs = bs.status === 'ok' ? bs.data.map(r => [/^inflation_forecast_(\d{4})_pct$/.exec(r.item), r.value]).filter(([m]) => m).map(([m, v]) => `${f1(+v)}% for ${m[1]}`) : [];
+    document.getElementById('bsp-note').textContent = fcs.length ? `, BSP forecast: ${fcs.join(', ')}, policy rate ${+bv('policy_rate_pct')}% (${d3.utcFormat('%-d %b %Y')(parse(bs.data[0].date))})` : '';
     qbox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
 
     if (st.page === 'economy') {
